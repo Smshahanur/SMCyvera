@@ -275,41 +275,66 @@
 
   // 4. Calculators for tools.html
   function initTools() {
-    // Utility helper
-    function getVal(id) {
+    function readInput(id) {
       const el = document.getElementById(id);
-      return el ? parseFloat(el.value) || 0 : 0;
+      if (!el) return { raw: '', num: NaN, empty: true };
+      const raw = String(el.value).trim();
+      const num = raw === '' ? NaN : Number(raw);
+      return { raw: raw, num: num, empty: raw === '' };
+    }
+
+    function getVal(id) {
+      const res = readInput(id);
+      return Number.isFinite(res.num) ? res.num : 0;
     }
 
     window.calc = function () {
       const v = getVal('v');
       const ah = getVal('ah');
       const w = getVal('w');
-      const eff = getVal('eff') || 90;
+      const dodEl = document.getElementById('dod');
+      const dodIn = readInput('dod');
+      const dod = dodEl ? (dodIn.empty ? 80 : dodIn.num) : 100;
+      const effIn = readInput('eff');
+      const eff = effIn.empty ? 90 : effIn.num;
       const out = document.getElementById('out');
       if (!out) return;
 
+      if (v <= 0 || ah <= 0) {
+        out.innerHTML = '<span class="calc-err">Please enter valid positive battery voltage (V) and capacity (Ah).</span>';
+        return;
+      }
       if (w <= 0) {
         out.innerHTML = '<span class="calc-err">Please enter an appliance load greater than 0 W.</span>';
         return;
       }
-      if (v <= 0 || ah <= 0) {
-        out.innerHTML = '<span class="calc-err">Please enter valid positive battery voltage and capacity.</span>';
+      if (!Number.isFinite(dod) || dod <= 0 || dod > 100) {
+        out.innerHTML = '<span class="calc-err">Enter a Depth of Discharge (DoD) between 1% and 100%.</span>';
+        return;
+      }
+      if (!Number.isFinite(eff) || eff <= 0 || eff > 100) {
+        out.innerHTML = '<span class="calc-err">Enter an inverter / system efficiency between 1% and 100%.</span>';
         return;
       }
 
       const totalWh = v * ah;
-      const usableWh = totalWh * (eff / 100);
-      const hours = usableWh / w;
-      const currentDraw = w / v;
+      const batteryUsableWh = totalWh * (dod / 100);
+      const deliveredWh = batteryUsableWh * (eff / 100);
+      const rawHours = deliveredWh / w;
+      const roundedHours = Math.round(rawHours * 100) / 100;
+      const totalMinutes = Math.round(roundedHours * 60);
+      const wholeHours = Math.floor(totalMinutes / 60);
+      const mins = totalMinutes % 60;
+      const estBatteryCurrent = w / (v * (eff / 100));
 
       out.innerHTML = `
         <div class="result-box">
-          <div class="result-primary">Estimated Runtime: <strong>${hours.toFixed(2)} hours</strong> (${Math.floor(hours)}h ${Math.round((hours % 1) * 60)}m)</div>
+          <div class="result-primary">Estimated Runtime: <strong>${roundedHours.toFixed(2)} hours</strong> (~${wholeHours}h ${mins}m)</div>
           <div class="result-details">
-            <span>Rated Energy: ${totalWh.toFixed(0)} Wh</span> · 
-            <span>Usable Energy: ${usableWh.toFixed(0)} Wh (@ ${eff}%)</span> · 
-            <span>Battery Draw: ~${currentDraw.toFixed(1)} A</span>
+            <span>Nominal Pack: ${totalWh.toFixed(0)} Wh</span> · 
+            <span>Usable (${dod}% DoD): ${batteryUsableWh.toFixed(0)} Wh</span> · 
+            <span>Net AC/Load (${eff}% eff.): ${deliveredWh.toFixed(0)} Wh</span> · 
+            <span>Est. DC Draw: ~${estBatteryCurrent.toFixed(1)} A @ ${v} V (excludes idle tare, cold &amp; Peukert sag)</span>
           </div>
         </div>
       `;
@@ -322,19 +347,24 @@
       if (!out) return;
 
       if (pw <= 0 || ph <= 0) {
-        out.innerHTML = '<span class="calc-err">Enter positive power and operating hours.</span>';
+        out.innerHTML = '<span class="calc-err">Enter positive power (W) and daily operating hours.</span>';
+        return;
+      }
+      if (ph > 24) {
+        out.innerHTML = '<span class="calc-err">Operating hours per day cannot exceed 24 hours.</span>';
         return;
       }
 
-      const dailyKwh = (pw * ph) / 1000;
+      const dailyWh = pw * ph;
+      const dailyKwh = dailyWh / 1000;
       const monthlyKwh = dailyKwh * 30;
       const yearlyKwh = dailyKwh * 365;
 
       out.innerHTML = `
         <div class="result-box">
-          <div class="result-primary">Estimated Daily Energy: <strong>${dailyKwh.toFixed(2)} kWh/day</strong></div>
+          <div class="result-primary">Estimated Daily Energy: <strong>${dailyKwh.toFixed(2)} kWh/day</strong> (${dailyWh.toFixed(0)} Wh/day)</div>
           <div class="result-details">
-            <span>~${monthlyKwh.toFixed(1)} kWh/month</span> · 
+            <span>~${monthlyKwh.toFixed(1)} kWh/month (30d)</span> · 
             <span>~${yearlyKwh.toFixed(0)} kWh/year</span>
           </div>
         </div>
@@ -342,38 +372,71 @@
     };
 
     window.dataConvert = function () {
-      const x = getVal('dv');
+      const dvIn = readInput('dv');
+      const x = dvIn.num;
       const unitEl = document.getElementById('du');
       const u = unitEl ? unitEl.value : 'gb';
       const out = document.getElementById('dout');
       if (!out) return;
 
-      if (x < 0) {
-        out.innerHTML = '<span class="calc-err">Please enter a non-negative number.</span>';
+      if (dvIn.empty || !Number.isFinite(x) || x < 0) {
+        out.innerHTML = '<span class="calc-err">Please enter a valid non-negative number.</span>';
         return;
       }
 
       if (u === 'gb') {
+        const bytes = x * 1e9;
         const mb = x * 1000;
-        const mib = x * 1024;
+        const mib = bytes / 1048576;
+        const gib = bytes / 1073741824;
+        const tb = x / 1000;
         out.innerHTML = `
           <div class="result-box">
-            <div class="result-primary">${x} GB = <strong>${mb.toLocaleString()} MB</strong> (Decimal)</div>
+            <div class="result-primary">${x} GB = <strong>${mb.toLocaleString()} MB</strong> (Decimal SI)</div>
             <div class="result-details">
-              <span>Binary: ${mib.toLocaleString()} MiB</span> · 
-              <span>${(x / 1000).toFixed(3)} TB</span>
+              <span>Binary IEC: ${gib.toFixed(3)} GiB (${mib.toLocaleString(undefined, { maximumFractionDigits: 2 })} MiB)</span> · 
+              <span>${tb.toFixed(3)} TB</span>
+            </div>
+          </div>
+        `;
+      } else if (u === 'mb') {
+        const bytes = x * 1e6;
+        const gb = x / 1000;
+        const mib = bytes / 1048576;
+        const gib = bytes / 1073741824;
+        const kb = x * 1000;
+        out.innerHTML = `
+          <div class="result-box">
+            <div class="result-primary">${x} MB = <strong>${gb.toFixed(3)} GB</strong> (Decimal SI)</div>
+            <div class="result-details">
+              <span>Binary IEC: ${mib.toFixed(2)} MiB (${gib.toFixed(4)} GiB)</span> · 
+              <span>${kb.toLocaleString()} KB</span>
+            </div>
+          </div>
+        `;
+      } else if (u === 'gib') {
+        const bytes = x * 1073741824;
+        const mib = x * 1024;
+        const gb = bytes / 1e9;
+        const mb = bytes / 1e6;
+        out.innerHTML = `
+          <div class="result-box">
+            <div class="result-primary">${x} GiB = <strong>${mib.toLocaleString()} MiB</strong> (Binary IEC)</div>
+            <div class="result-details">
+              <span>Decimal SI: ${gb.toFixed(3)} GB (${mb.toLocaleString(undefined, { maximumFractionDigits: 1 })} MB)</span>
             </div>
           </div>
         `;
       } else {
-        const gb = x / 1000;
+        const bytes = x * 1048576;
         const gib = x / 1024;
+        const mb = bytes / 1e6;
+        const gb = bytes / 1e9;
         out.innerHTML = `
           <div class="result-box">
-            <div class="result-primary">${x} MB = <strong>${gb.toFixed(3)} GB</strong> (Decimal)</div>
+            <div class="result-primary">${x} MiB = <strong>${gib.toFixed(4)} GiB</strong> (Binary IEC)</div>
             <div class="result-details">
-              <span>Binary: ${gib.toFixed(3)} GiB</span> · 
-              <span>${(x * 1000).toLocaleString()} KB</span>
+              <span>Decimal SI: ${mb.toFixed(3)} MB (${gb.toFixed(4)} GB)</span>
             </div>
           </div>
         `;
@@ -383,24 +446,34 @@
     window.solar = function () {
       const spw = getVal('spw');
       const sph = getVal('sph');
-      const spe = getVal('spe') || 80;
+      const speIn = readInput('spe');
+      const spe = speIn.empty ? 80 : speIn.num;
       const out = document.getElementById('sout');
       if (!out) return;
 
       if (spw <= 0 || sph <= 0) {
-        out.innerHTML = '<span class="calc-err">Enter positive panel wattage and peak sun hours.</span>';
+        out.innerHTML = '<span class="calc-err">Enter positive panel wattage (W) and peak-sun hours.</span>';
+        return;
+      }
+      if (sph > 24) {
+        out.innerHTML = '<span class="calc-err">Peak-sun hours per day cannot exceed 24 hours.</span>';
+        return;
+      }
+      if (!Number.isFinite(spe) || spe <= 0 || spe > 100) {
+        out.innerHTML = '<span class="calc-err">System derating efficiency must be between 1% and 100%.</span>';
         return;
       }
 
-      const dailyKwh = (spw * sph * (spe / 100)) / 1000;
+      const dailyWh = spw * sph * (spe / 100);
+      const dailyKwh = dailyWh / 1000;
       const monthlyKwh = dailyKwh * 30;
 
       out.innerHTML = `
         <div class="result-box">
-          <div class="result-primary">Estimated Daily Generation: <strong>${dailyKwh.toFixed(2)} kWh/day</strong></div>
+          <div class="result-primary">Estimated Daily Generation: <strong>${dailyKwh.toFixed(2)} kWh/day</strong> (${dailyWh.toFixed(0)} Wh/day)</div>
           <div class="result-details">
-            <span>~${monthlyKwh.toFixed(1)} kWh/month</span> · 
-            <span>System Derate Factor: ${spe}%</span>
+            <span>~${monthlyKwh.toFixed(1)} kWh/month (30d)</span> · 
+            <span>System Derating Factor: ${spe}%</span>
           </div>
         </div>
       `;
@@ -410,24 +483,37 @@
       const l1 = getVal('l1');
       const l2 = getVal('l2');
       const l3 = getVal('l3');
-      const margin = getVal('lm') || 25;
+      const lmIn = readInput('lm');
+      const margin = lmIn.empty ? 25 : lmIn.num;
       const out = document.getElementById('iout');
       if (!out) return;
 
-      const totalLoad = l1 + l2 + l3;
-      if (totalLoad <= 0) {
-        out.innerHTML = '<span class="calc-err">Enter at least one load value above 0 W.</span>';
+      if (l1 < 0 || l2 < 0 || l3 < 0) {
+        out.innerHTML = '<span class="calc-err">Appliance load values cannot be negative.</span>';
         return;
       }
 
-      const recommended = Math.ceil(totalLoad * (1 + margin / 100));
+      const totalLoad = l1 + l2 + l3;
+      if (totalLoad <= 0) {
+        out.innerHTML = '<span class="calc-err">Enter at least one simultaneous load above 0 W.</span>';
+        return;
+      }
+      if (!Number.isFinite(margin) || margin < 0 || margin > 200) {
+        out.innerHTML = '<span class="calc-err">Enter a safety margin between 0% and 200%.</span>';
+        return;
+      }
+
+      const exactRecommended = Number(((totalLoad * (100 + margin)) / 100).toFixed(6));
+      const recommended = Math.ceil(exactRecommended);
+      const totalLoadClean = Number(totalLoad.toFixed(2));
+      const headroom = Number((recommended - totalLoad).toFixed(2));
 
       out.innerHTML = `
         <div class="result-box">
           <div class="result-primary">Suggested Continuous Rating: <strong>${recommended} W</strong></div>
           <div class="result-details">
-            <span>Total Base Load: ${totalLoad} W</span> · 
-            <span>Safety Margin: +${margin}% (${recommended - totalLoad} W headroom)</span>
+            <span>Total Running Load: ${totalLoadClean} W</span> · 
+            <span>Safety Margin: +${margin}% (${headroom} W headroom; check motor surge separately)</span>
           </div>
         </div>
       `;

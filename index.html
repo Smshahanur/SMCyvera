@@ -69,7 +69,7 @@
       "name": "How do I calculate how long a battery will run an appliance or inverter load?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Theoretical battery runtime is calculated by multiplying battery voltage (V) by rated capacity (Ah), multiplying by depth-of-discharge and inverter efficiency (typically 85–90%), and dividing by continuous load wattage (W). For example, a 12V 100Ah battery at 85% usable efficiency running a 150W load provides approximately 6.8 hours of power."
+        "text": "Theoretical battery runtime is calculated by multiplying nominal battery voltage (V) by rated capacity (Ah), multiplying separately by usable depth of discharge (e.g., ~80% for LiFePO4 or ~50% for AGM/lead-acid) and inverter efficiency (typically ~85–90% for AC loads), and dividing by continuous load wattage (W). For example, a 12.8V 100Ah LiFePO4 battery (1,280 Wh) at 80% DoD and 88% inverter efficiency running a 150W load provides roughly 6.0 hours—or ~3.4 hours on a 12V 100Ah AGM battery at 50% DoD (1,200 × 0.50 × 0.85 ÷ 150)—before accounting for inverter idle draw or cold temperatures."
       }
     },
     {
@@ -101,7 +101,7 @@
       "name": "Should I upgrade my computer to an SSD or continue using an HDD?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Upgrading from an HDD to a Solid State Drive (SSD) is the single most impactful performance upgrade for a PC. SSDs deliver 4× to 30× faster read/write speeds, near-instant operating system boot times, and silent durability without moving mechanical parts. HDDs are now only recommended for bulk archival storage."
+        "text": "Upgrading from a mechanical HDD to a Solid State Drive (SSD) is usually the single most impactful responsiveness upgrade for a PC. SATA SSDs deliver roughly 3× faster sequential speeds (~500–560 MB/s vs. ~80–200 MB/s on HDDs) while NVMe PCIe drives reach 3,000–7,000+ MB/s, and eliminating mechanical seek delays yields much faster OS boots and small-file access with silent, shock-resistant operation. High-capacity HDDs remain practical for bulk backups and cold media archives."
       }
     },
     {
@@ -496,7 +496,7 @@
       <div class="faq-accordion-grid">
         <div class="faq-card">
           <h3>How do I calculate how long a battery will run an appliance?</h3>
-          <p>Theoretical battery runtime is calculated by multiplying battery voltage (V) by rated capacity (Ah), multiplying by depth-of-discharge and inverter efficiency (typically 85–90%), and dividing by continuous load wattage (W). For example, a 12V 100Ah battery at 85% usable efficiency running a 150W load provides approximately 6.8 hours of power.</p>
+          <p>Theoretical battery runtime is calculated by multiplying nominal battery voltage (V) by rated capacity (Ah), multiplying separately by usable depth of discharge (e.g., ~80% for LiFePO4 or ~50% for AGM/lead-acid) and inverter efficiency (typically ~85–90% for AC loads), and dividing by continuous load wattage (W). For example, a 12.8 V 100 Ah LiFePO4 battery (1,280 Wh) at 80% DoD and 88% inverter efficiency running a 150 W load provides roughly 6.0 hours—or ~3.4 hours on a 12 V 100 Ah AGM battery at 50% DoD (1,200 × 0.50 × 0.85 ÷ 150)—before accounting for inverter idle draw or cold temperatures.</p>
           <a class="read-link" href="/solar-battery-backup.html">Read solar battery backup guide →</a>
         </div>
         <div class="faq-card">
@@ -516,7 +516,7 @@
         </div>
         <div class="faq-card">
           <h3>Should I upgrade my computer to an SSD or continue using an HDD?</h3>
-          <p>Upgrading from an HDD to a Solid State Drive (SSD) is the single most impactful performance upgrade for a PC. SSDs deliver 4× to 30× faster read/write speeds, near-instant operating system boot times, and silent durability without moving mechanical parts. HDDs are now only recommended for bulk archival storage.</p>
+          <p>Upgrading from a mechanical HDD to a Solid State Drive (SSD) is usually the single most impactful responsiveness upgrade for a PC. SATA SSDs deliver roughly 3× faster sequential speeds (~500–560 MB/s vs. ~80–200 MB/s on HDDs) while NVMe PCIe drives reach 3,000–7,000+ MB/s, and eliminating mechanical seek delays yields much faster OS boots and small-file access with silent, shock-resistant operation. High-capacity HDDs remain practical for bulk backups and cold media archives.</p>
           <a class="read-link" href="/ssd-vs-hdd.html">Read SSD vs HDD guide →</a>
         </div>
         <div class="faq-card">
