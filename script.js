@@ -93,6 +93,11 @@
         }
       });
 
+      const matchCountEl = document.getElementById('guidesMatchCount');
+      if (matchCountEl) {
+        matchCountEl.textContent = `${visibleCount} of ${cards.length} guides`;
+      }
+
       if (noResults) {
         noResults.hidden = visibleCount > 0;
       }

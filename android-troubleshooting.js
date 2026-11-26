@@ -197,7 +197,7 @@
     if (!sub) return;
     const original = sub.textContent;
     sub.textContent = msg;
-    sub.style.color = '#38bdf8';
+    sub.style.color = 'var(--brand)';
     setTimeout(() => {
       sub.textContent = original;
       sub.style.color = '';
@@ -428,7 +428,7 @@
         <div class="diag-title-group">
           <span class="diag-cat-badge">${escapeHtml(problem.categoryName)}</span>
           <h2 class="diag-problem-title">${escapeHtml(problem.title)}</h2>
-          <div class="diag-header-actions" style="margin-top: 8px; display: flex; gap: 8px;">
+          <div class="diag-header-actions">
             ${canGoBack ? `
               <button type="button" class="btn-sm btn-subtle" id="btnDiagBackHeader">← Back</button>
             ` : ''}
@@ -576,7 +576,7 @@
           </div>
         ` : ''}
 
-        <div class="resolution-actions" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
+        <div class="resolution-actions">
           <button type="button" class="btn btn-secondary" id="btnRestartFromResolution">↺ Restart Diagnostic</button>
           <button type="button" class="btn btn-primary" id="btnFinishDiag">Done / Return to Troubleshooting Center</button>
         </div>
@@ -618,7 +618,7 @@
           </div>
         </div>
 
-        <div class="resolution-actions" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
+        <div class="resolution-actions">
           <button type="button" class="btn btn-secondary" id="btnRestartFromEscalation">↺ Restart Diagnostic</button>
           <button type="button" class="btn btn-primary" id="btnFinishEscalate">Return to Troubleshooting Center</button>
         </div>

@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   const rootDir = import.meta.dirname;
-  const htmlFiles = fs.readdirSync(rootDir).filter(file => file.endsWith('.html'));
+  const htmlFiles = fs.readdirSync(rootDir).filter(file => file.endsWith('.html') && file !== 'android.html');
   const input = Object.fromEntries(
     htmlFiles.map(file => [file.replace(/\.html$/, ''), path.resolve(rootDir, file)])
   );

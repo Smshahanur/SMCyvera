@@ -4,8 +4,8 @@
   "description": "Practical technology guides, troubleshooting explainers, and free online tools created by Shahanur Mollah.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#061525",
-  "theme_color": "#0284c7",
+  "background_color": "#FAF9F6",
+  "theme_color": "#056847",
   "icons": [
     {
       "src": "/icon-192x192.png",
