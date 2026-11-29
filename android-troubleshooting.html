@@ -171,7 +171,7 @@
           <div class="hero-points">
             <div class="hero-point"><b>01</b><span><b>Guided evaluation</b> — helps you determine whether symptoms point toward software settings, app behavior, or potential hardware issues.</span></div>
             <div class="hero-point"><b>02</b><span><b>OEM variations</b> — specific navigation paths for Samsung One UI, Pixel, and Xiaomi.</span></div>
-            <div class="hero-point"><b>03</b><span><b>Fix History</b> — automatically saves your steps and outcomes in browser storage.</span></div>
+            <div class="hero-point"><b>03</b><span><b>Fix History</b> — automatically saves your steps and outcomes locally in your browser via <code>localStorage</code>.</span></div>
           </div>
         </div>
       </div>
@@ -181,9 +181,9 @@
     <section class="sandbox-disclaimer-section">
       <div class="container">
         <div class="sandbox-disclaimer-card">
-          <div class="disclaimer-badge">🔒 100% Private &amp; Browser-Based</div>
+          <div class="disclaimer-badge">🛡️ Manual Browser Guide · No Device Access</div>
           <div class="disclaimer-content">
-            <p><strong>Browser-Based Guided Tool Notice:</strong> This troubleshooting center is an educational guided manual that runs entirely in your browser. It does not and cannot scan your phone's internal hardware, read system logs, inspect device files, or evaluate battery health automatically. Every test is a step-by-step manual check for you to safely perform on your device.</p>
+            <p><strong>Browser-Based Guided Tool Notice:</strong> This troubleshooting center is an educational guided manual that runs in your browser. It does not and cannot scan your phone's internal hardware, read system logs, inspect device files, or evaluate battery health automatically. Your optional diagnostic notes and Fix History are stored locally in your browser using <code>localStorage</code> (not uploaded to a SMCyvera server), while site-wide third-party advertising uses Google AdSense technologies as described in our <a href="/privacy.html">Privacy Policy</a>.</p>
           </div>
         </div>
       </div>
@@ -453,7 +453,7 @@
     <div class="history-drawer-header">
       <div class="history-drawer-title-group">
         <h3>Your Fix History</h3>
-        <p class="history-drawer-sub">Stored locally in your browser. No accounts or telemetry.</p>
+        <p class="history-drawer-sub">Fix History is stored locally in your browser using <code>localStorage</code> with no user account required (clear anytime with Clear All or your browser site-data settings).</p>
       </div>
       <button type="button" id="closeHistoryBtn" class="drawer-close-btn" aria-label="Close history">✕</button>
     </div>

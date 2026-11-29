@@ -370,6 +370,10 @@
       const mins = totalMinutes % 60;
       const deliveredWh = w * rawHours;
       const estBatteryCurrent = totalDcDrawW / v;
+      if (![totalWh, batteryUsableWh, loadDcDrawW, totalDcDrawW, rawHours, roundedHours, totalMinutes, deliveredWh, estBatteryCurrent].every(Number.isFinite)) {
+        showCalcError(out, 'batteryFormulaSteps', 'Entered values exceed supported calculation range. Please enter smaller realistic values.');
+        return;
+      }
       const idleNote = idle > 0 ? `incl. ${idle} W inverter idle` : '0 W idle assumed; excludes cold &amp; Peukert sag';
 
       out.innerHTML = `
@@ -414,6 +418,10 @@
       const out = document.getElementById('eout');
       if (!out) return;
 
+      if (currEl && !['₹', '$'].includes(curr)) {
+        showCalcError(out, 'energyFormulaSteps', 'Please select a valid currency option (INR ₹ or USD $).');
+        return;
+      }
       if (pw <= 0 || ph <= 0) {
         showCalcError(out, 'energyFormulaSteps', 'Enter positive power (W) and daily operating hours.');
         return;
@@ -439,6 +447,10 @@
       const dailyCost = dailyKwh * prate;
       const monthlyCost = monthlyKwh * prate;
       const yearlyCost = yearlyKwh * prate;
+      if (![dailyWh, dailyKwh, monthlyKwh, yearlyKwh, dailyCost, monthlyCost, yearlyCost].every(Number.isFinite)) {
+        showCalcError(out, 'energyFormulaSteps', 'Entered values exceed supported calculation range. Please enter smaller realistic values.');
+        return;
+      }
       const costText = prate > 0
         ? ` · <span>Est. Cost (${curr}${prate.toFixed(2)}/kWh): ~${curr}${dailyCost.toFixed(2)}/day · ~${curr}${monthlyCost.toFixed(2)}/mo · ~${curr}${yearlyCost.toFixed(2)}/yr</span>`
         : ' · <span>Tariff not entered (energy only)</span>';
@@ -510,7 +522,11 @@
         tib: 'TiB (2⁴⁰)',
         pib: 'PiB (2⁵⁰)'
       };
-      const factor = factorMap[u] || 1e9;
+      if (!u || !Object.prototype.hasOwnProperty.call(factorMap, u)) {
+        showCalcError(out, 'dataFormulaSteps', 'Please select a valid data storage unit.');
+        return;
+      }
+      const factor = factorMap[u];
       const bytes = x * factor;
       const pb = bytes / 1e15;
       const tb = bytes / 1e12;
@@ -522,6 +538,10 @@
       const gib = bytes / 1073741824;
       const mib = bytes / 1048576;
       const kib = bytes / 1024;
+      if (![bytes, pb, tb, gb, mb, kb, pib, tib, gib, mib, kib].every(Number.isFinite)) {
+        showCalcError(out, 'dataFormulaSteps', 'Entered value exceeds supported calculation range. Please enter a smaller storage value.');
+        return;
+      }
 
       const fmt = (n, d = 4) => Number(n.toFixed(d)).toLocaleString(undefined, { maximumFractionDigits: d });
 
@@ -618,6 +638,10 @@
       const dailyWh = deratedPeakW * sph;
       const dailyKwh = dailyWh / 1000;
       const monthlyKwh = dailyKwh * 30;
+      if (![deratedPeakW, dailyWh, dailyKwh, monthlyKwh].every(Number.isFinite)) {
+        showCalcError(out, 'solarFormulaSteps', 'Entered values exceed supported calculation range. Please enter smaller realistic values.');
+        return;
+      }
 
       out.innerHTML = `
         <div class="result-box">
@@ -654,10 +678,13 @@
             const raw = String(el.value).trim();
             return { label: `Load ${idx + 1}`, val: raw === '' ? 0 : Number(raw) };
           })
-        : fallbackIds.filter(id => document.getElementById(id)).map((id, idx) => ({
-            label: `Load ${idx + 1}`,
-            val: getVal(id)
-          }));
+        : fallbackIds.filter(id => document.getElementById(id)).map((id, idx) => {
+            const res = readInput(id);
+            return {
+              label: `Load ${idx + 1}`,
+              val: res.empty ? 0 : res.num
+            };
+          });
       const loadValues = loadEntries.map(e => e.val);
 
       const lmIn = readInput('lm');
@@ -675,6 +702,10 @@
       }
 
       const totalLoad = loadValues.reduce((sum, val) => sum + val, 0);
+      if (!Number.isFinite(totalLoad)) {
+        showCalcError(out, 'invFormulaSteps', 'Entered loads exceed supported calculation range. Please enter smaller realistic values.');
+        return;
+      }
       if (totalLoad <= 0) {
         showCalcError(out, 'invFormulaSteps', 'Enter at least one simultaneous load above 0 W.');
         return;
@@ -693,6 +724,10 @@
       }
 
       const totalLoadClean = Number(totalLoad.toFixed(2));
+      if (!Number.isFinite(totalLoadClean)) {
+        showCalcError(out, 'invFormulaSteps', 'Entered loads exceed supported calculation range. Please enter smaller realistic values.');
+        return;
+      }
       if (surgeLoad > totalLoadClean) {
         showCalcError(out, 'invFormulaSteps', `Largest motor running load (${surgeLoad} W) cannot exceed Total Running Load (${totalLoadClean} W). Include that motor inside your appliance loads above.`);
         return;
@@ -714,6 +749,10 @@
         motorSurgeW = Number((surgeLoad * surgeMult).toFixed(2));
         peakSurgeW = Math.ceil(otherLoads + motorSurgeW);
         surgeHtml = ` · <span>Est. Peak Startup Surge: <strong>${peakSurgeW} W</strong> (${surgeLoad} W × ${surgeMult}× + ${Number(otherLoads.toFixed(1))} W other non-motor loads)</span>`;
+      }
+      if (![exactRecommended, recommended, headroom, otherLoads, motorSurgeW, peakSurgeW].every(Number.isFinite)) {
+        showCalcError(out, 'invFormulaSteps', 'Entered loads exceed supported calculation range. Please enter smaller realistic values.');
+        return;
       }
 
       out.innerHTML = `
