@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:secure_url" content="https://smcyvera.vercel.app/og-cover.png">
-<meta property="og:image:alt" content="SMCyvera Tech Guides & Free Online Tools Preview">
+<meta property="og:image:alt" content="Why Wi-Fi Is Slow and How to Troubleshoot It | SMCyvera">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Why Wi-Fi Is Slow &amp; How to Troubleshoot | SMCyvera">
 <meta name="twitter:description" content="Diagnose why Wi-Fi is slow: fix crowded channels, microwave interference, legacy 802.11 devices, bufferbloat, and ISP throttling bottlenecks.">
@@ -45,7 +45,7 @@
     }
   },
   "datePublished": "2026-09-18",
-  "dateModified": "2026-10-26",
+  "dateModified": "2026-11-28",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://smcyvera.vercel.app/wifi-slow.html"
@@ -101,21 +101,21 @@
 </head><body><a class="skip-link" href="#main-content">Skip to content</a><header><div class="container nav">
 <a class="logo" href="/" aria-label="SMCyvera by Shahanur Mollah home"><img src="/sm-logo.png" alt="SM" class="header-sm-logo" width="32" height="32" loading="eager" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></a>
 <button aria-controls="main-nav" aria-expanded="false" aria-label="Open menu" class="nav-toggle" type="button">☰</button>
-<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html" aria-current="page">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><div class="container article-wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides.html">Guides</a> / <a href="/guides.html?category=Internet">Internet</a> / <span>Why Wi-Fi Is Slow and How to Troubleshoot It</span></div><span class="tag">Internet</span><h1>Why Wi-Fi Is Slow and How to Troubleshoot It</h1><div class="meta author-byline"><img src="/author-thumb.jpg" alt="Shahanur Mollah" class="byline-avatar" width="44" height="44" decoding="async"><div class="byline-info"><span>By <strong>Shahanur Mollah</strong></span> · <span>Published September 2026</span> · <span>Updated October 2026</span></div></div><div class="quick-answer"><strong>Quick answer</strong><span>Troubleshoot slow Wi-Fi by separating wireless performance from the internet connection. Test more than one device, compare a nearby room with a distant room, and if possible compare Wi-Fi with Ethernet before changing settings.</span></div>
+<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html" aria-current="page">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><div class="container article-wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides.html">Guides</a> / <a href="/guides.html?category=Internet">Internet</a> / <span>Why Wi-Fi Is Slow and How to Troubleshoot It</span></div><span class="tag">Internet</span><h1>Why Wi-Fi Is Slow and How to Troubleshoot It</h1><div class="meta author-byline"><img src="/author-thumb.jpg" alt="Shahanur Mollah" class="byline-avatar" width="44" height="44" decoding="async"><div class="byline-info"><span>By <strong>Shahanur Mollah</strong></span> · <span>Published September 2026</span> · <span>Updated November 2026</span></div></div><div class="quick-answer"><strong>Quick answer</strong><span>Troubleshoot slow Wi-Fi by separating wireless performance from the internet connection. Test more than one device, compare a nearby room with a distant room, and if possible compare Wi-Fi with Ethernet before changing settings.</span></div>
 <div class="quick-answer quick-answer-callout"><strong>Related Guide</strong><span>If speed collapses only in bedrooms or across thick walls, use our <a href="/wifi-coverage.html">Home Wi-Fi Coverage Guide →</a></span></div>
 <h2>Step 1: Separate the Wi-Fi link from the ISP connection</h2>
 <p>Before blaming your internet provider—or upgrading your monthly plan—run a two-minute A/B comparison to see where speed disappears:</p>
 <ol>
 <li><strong>Plug a laptop directly into the router with an Ethernet cable</strong> (if available) and run a speed test. If Ethernet hits your paid ISP speed (for instance, 300 Mbps) while Wi-Fi nearby stalls at 35 Mbps, the broadband line is healthy and the bottleneck is wireless.</li>
 <li><strong>Stand 2 meters from the router on Wi-Fi</strong> and test two different devices (e.g., your phone and laptop). If only one laptop is slow while a phone hits full speed, inspect that laptop's wireless driver, VPN, or power-saving Wi-Fi setting.</li>
-<li><strong>Inspect Windows link speed directly:</strong> Open Command Prompt and run <code>netsh wlan show interfaces</code>. Check <strong>Band</strong>, <strong>Channel</strong>, <strong>Receive/Transmit rate (Mbps)</strong>, and <strong>Signal (%)</strong>. Real-world Wi-Fi throughput is typically <strong>45–65%</strong> of the negotiated link rate due to wireless overhead—so a 72 Mbps 2.4 GHz link can never exceed ~40 Mbps in real life.</li>
+<li><strong>Inspect Windows or Android link speed directly:</strong> On Windows, run <code>netsh wlan show interfaces</code> in Command Prompt for <strong>Band</strong>, <strong>Channel</strong>, and <strong>Receive/Transmit rate (Mbps)</strong>. On Android, open <strong>Settings &gt; Network &amp; internet &gt; Internet</strong>, tap the gear icon beside your connected Wi-Fi, and view <strong>Frequency</strong> and <strong>Transmit / Receive link speed</strong>. Real-world throughput is typically <strong>45–65%</strong> of the negotiated PHY link rate due to wireless overhead—so a 72 Mbps 2.4 GHz link rarely exceeds ~40 Mbps in real life.</li>
 </ol>
 <h2>Compare Wi-Fi bands and channel congestion</h2>
 <table>
 <thead><tr><th>Wi-Fi Band</th><th>Typical Real-World Speed</th><th>Best Channels (Non-Overlapping)</th><th>Common Bottlenecks</th></tr></thead>
 <tbody>
 <tr><td><strong>2.4 GHz</strong></td><td>20–90 Mbps (wide interference)</td><td><code>1</code>, <code>6</code>, or <code>11</code> (stick to <strong>20 MHz</strong> width)</td><td>Neighbor routers, Bluetooth devices, microwaves, baby monitors, 40 MHz overlap noise</td></tr>
-<tr><td><strong>5 GHz</strong></td><td>200–800+ Mbps</td><td><code>36–48</code>, <code>149–165</code> (80 MHz width; DFS <code>52–144</code> may drop for radar)</td><td>Shorter reach through masonry walls or metal cabinets</td></tr>
+<tr><td><strong>5 GHz</strong></td><td>200–800+ Mbps</td><td><code>36–48</code> universally (plus UNII-3 <code>149–165</code> in North America/FCC; EU/UK regulators restrict or cap power on <code>149+</code>, while DFS <code>52–144</code> may switch for radar)</td><td>Shorter reach through masonry walls or metal cabinets</td></tr>
 <tr><td><strong>6 GHz (Wi-Fi 6E/7)</strong></td><td>500–1,500+ Mbps</td><td>Clean wide 160/320 MHz channels</td><td>Shortest indoor range; requires Wi-Fi 6E/7 client &amp; router</td></tr>
 </tbody>
 </table>

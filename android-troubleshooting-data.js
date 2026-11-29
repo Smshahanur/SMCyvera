@@ -126,7 +126,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "The phone is over 2-3 years old and drains quickly regardless of usage",
               "next": "step-health-check"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-app-fix",
@@ -145,7 +151,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "title": "Audit RF Power and Display Refresh Rates",
           "instruction": "1. If 'Mobile Network Standby' is high, your phone is in an area with weak 5G/4G coverage where the antenna ramps up to maximum transmission wattage. Switch Preferred Network Type to LTE/4G temporarily.\n2. Enable Adaptive Brightness and set screen timeout to 30 or 60 seconds.",
           "test": "Enable Dark Theme (OLED screens turn off black pixels) and test drainage for one full charge cycle.",
-          "expectedResult": "Screen-on time improves by 15% to 30%."
+          "expectedResult": "Screen-on time improves by 15% to 30%.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-health-check",
@@ -155,8 +167,14 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
             "url": "/android-battery-health.html",
             "text": "Read our comprehensive Android Battery Health guide"
           },
-          "test": "If health is below 75% or cycle count exceeds 700, hardware replacement is the authentic permanent fix.",
-          "expectedResult": "Provides a guided evaluation to help you check whether battery age or background software usage is the more likely factor."
+          "test": "If official device diagnostics report degraded health, cycle count exceeds 500–800 cycles, or runtime drops abruptly with random shutdowns, battery replacement is the lasting fix.",
+          "expectedResult": "Provides a guided evaluation to help you check whether battery age or background software usage is the more likely factor.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -189,7 +207,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "No, phone is idle with no case, but still gets scorching hot",
               "next": "step-charger-check"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-case-load",
@@ -208,7 +232,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "title": "Verify Charger Compliance and Cable Rating",
           "instruction": "Cheap, uncertified third-party power adapters often deliver dirty DC voltage with high AC ripple current, forcing internal battery protection PMICs into high thermal stress.",
           "test": "Test with an official USB-PD PPS compliant charger and certified 5A cable from the original phone manufacturer.",
-          "expectedResult": "Operating temperatures stabilize within safe limits."
+          "expectedResult": "Operating temperatures stabilize within safe limits.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -241,14 +271,26 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "The cable clicks securely, but charging is still sluggish",
               "next": "step-charger-protocol"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-clean-port",
           "title": "Inspect and Safely Clean USB-C Port",
           "instruction": "Pocket lint commonly packs into the bottom of the USB-C port, preventing the connector pins from making full contact with CC (Configuration Channel) negotiation pins.\\n1. Turn off your phone.\\n2. Use a wooden or non-conductive plastic toothpick with a bright flashlight. (NEVER use metal needles, safety pins, or paperclips as conductive metal shorts electrical contacts and damages delicate pins).\\n3. Gently sweep the floor of the port around the center tongue.\\n4. Use gentle compressed air held at an angle to blow out loose lint.",
           "test": "Re-insert your USB-C cable until you hear or feel a mechanical click.",
-          "expectedResult": "Cable fits flush with the frame and charging speed recovers immediately."
+          "expectedResult": "Cable fits flush with the frame and charging speed recovers immediately.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-charger-protocol",
@@ -293,21 +335,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "No water exposure, phone just completely died and won't respond",
               "next": "step-hard-reset-charge"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-moisture-safe",
           "title": "Clear Moisture Sensor Safely",
           "instruction": "1. Do NOT plug in the charging cable while moisture is detected. The charging circuit locks itself to prevent pin shorting.\\n2. Gently tap the phone against your hand with the charging port facing down to dislodge water.\\n3. Place the phone in an upright position in a well-ventilated area with a room-temperature fan blowing directly into the port for 2–4 hours. Do not use heat guns, hair dryers, or ovens (excessive heat damages adhesives, seals, and battery chemistry), and avoid rice (starch dust enters ports and microphone grilles).",
           "test": "After 4 hours of air drying, plug in an official charger.",
-          "expectedResult": "Moisture warning clears and normal charging resumes."
+          "expectedResult": "Moisture warning clears and normal charging resumes.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-hard-reset-charge",
           "title": "Perform a Forced PMIC Power Cycle & Trickle Charge",
-          "instruction": "When a battery drains to extreme 0%, the battery management IC enters low-voltage sleep. Connect to a standard 5V wall adapter (not ultra-fast charging), leave it plugged in for 30 minutes without touching, then press and hold Volume Down + Power for 15-20 seconds to force a hardware reset.",
+          "instruction": "When a battery drains to 0%, the protection circuit or PMIC can enter low-voltage sleep. Connect a reliable standard USB charger (5V or certified USB-PD), leave it plugged in undisturbed for 30 minutes, then force a hardware restart: hold Volume Down + Power for 15–20 seconds on Samsung and most Android phones (or hold Power alone for 20–30 seconds, or Volume Up + Power on newer Google Pixel models).",
           "test": "Observe screen for battery icon or vibration.",
-          "expectedResult": "Battery icon appears and charging restarts."
+          "expectedResult": "Battery icon appears and charging restarts.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -339,21 +399,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "When flexing the cable along its length or near the charger",
               "next": "step-replace-cable"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-port-retention",
           "title": "Clean Lint & Test Connector Retention",
           "instruction": "Repeated disconnects are frequently caused by lint preventing the locking springs from clicking past the USB-C detents. Use a wooden toothpick or non-conductive plastic pick (NEVER metal pins or needles) to gently sweep out compacted dust. If clean and the cable still wobbles, the port internal spring clips may be worn from mechanical fatigue.",
           "test": "Try a brand-new cable. If a new cable also disconnects when lightly touched, the USB-C daughterboard needs replacement.",
-          "expectedResult": "Connection stays solid without intermittent drops."
+          "expectedResult": "Connection stays solid without intermittent drops.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-replace-cable",
           "title": "Replace Fatigued Cable Wire",
           "instruction": "Copper conductors inside the flexible cable neck break from repeated bending, causing intermittent open circuits during charging.",
           "test": "Swap with a quality braided USB-IF certified cable.",
-          "expectedResult": "Disconnect chimes stop completely."
+          "expectedResult": "Disconnect chimes stop completely.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -386,14 +464,26 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Using the original charger, but fast charging no longer triggers",
               "next": "step-toggle-check"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-protocol-match",
           "title": "Verify Charger Protocol Handshake",
           "instruction": "Fast charging requires bidirectional digital negotiation between phone PMIC and charger over CC lines. Many chargers only support Quick Charge (QC), while modern Android devices require USB Power Delivery (USB-PD) with PPS (Programmable Power Supply).",
           "test": "Test with an official OEM charger or USB-IF certified USB-PD 3.0 PPS charger.",
-          "expectedResult": "Fast charging indicator appears on lockscreen."
+          "expectedResult": "Fast charging indicator appears on lockscreen.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-toggle-check",
@@ -438,7 +528,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "It plunges suddenly from 20-40% down to 0-5% under load",
               "next": "step-impedance-health"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-protect-battery-toggle",
@@ -455,13 +551,19 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         {
           "id": "step-impedance-health",
           "title": "Diagnose Cell Voltage Sag & Degradation",
-          "instruction": "As lithium-ion batteries age chemically (typically beyond 500 charge cycles), their internal resistance (impedance) climbs. When the phone demands a burst of current (e.g. taking a flash photo or launching a game), high impedance causes instantaneous cell voltage sag below the cutoff threshold (3.4V), triggering emergency low-battery shutdown.\n1. Check cycle count in Settings > Battery (Android 14+) or OEM diagnostics.\n2. Boot into Safe Mode to confirm no rogue software load is spiking CPU current.\n3. If health is degraded below 75%, professional cell replacement is required.",
+          "instruction": "As lithium-ion batteries age chemically (typically beyond 500 charge cycles), their internal resistance (impedance) climbs. When the phone demands a burst of current (e.g. taking a flash photo or launching a game), high impedance causes instantaneous cell voltage sag below the PMIC emergency cutoff threshold (typically ~3.0V–3.4V under load depending on cell and device), triggering a low-battery shutdown.\n1. Check cycle count or battery condition in Settings > Battery (supported Android 14+ devices) or OEM diagnostics (such as Samsung Members or Pixel diagnostics).\n2. Boot into Safe Mode to confirm no rogue third-party app is spiking CPU current.\n3. If OEM diagnostics report degraded battery capacity or sudden shutdowns persist in Safe Mode, professional cell replacement is required.",
           "crossLink": {
             "url": "/android-battery-health.html",
             "text": "Learn more in our Android Battery Health guide"
           },
           "test": "Recharge to 50% and avoid launching high-current apps; observe if discharge curve stabilizes.",
-          "expectedResult": "Helps you distinguish between intentional battery protection caps, background app spikes, and symptoms consistent with battery aging."
+          "expectedResult": "Helps you distinguish between intentional battery protection caps, background app spikes, and symptoms consistent with battery aging.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -494,21 +596,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Even in Airplane Mode, battery drops 15-25% overnight",
               "next": "step-local-wakelock-drain"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-network-sync-drain",
           "title": "Fix Network Standby and Background Sync",
           "instruction": "Because drain drops in Airplane Mode, your battery is being consumed by RF transmission (poor cellular signal where radio amplifier boosts output wattage) or background cloud sync (Google Photos, WhatsApp backups, email sync).\n1. Schedule cloud backups only while charging.\n2. In Settings > Location > Location services > Turn OFF 'Wi-Fi scanning' and 'Bluetooth scanning'.",
           "test": "Check drain over one night with background scanning disabled.",
-          "expectedResult": "Overnight drain decreases to under 3-5%."
+          "expectedResult": "Overnight drain decreases to under 3-5%.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-local-wakelock-drain",
           "title": "Review Background App Activity and Always-On Display",
           "instruction": "When a device continues to drain battery in Airplane Mode, background app tasks or active display features may be keeping the device from entering low-power Doze sleep mode.\\n1. Schedule Always-On Display to turn off during sleep hours, or turn off AOD temporarily.\\n2. In Settings > Battery > Battery usage, inspect which apps recorded active or background runtime while the screen was off.\\n3. Turn on Bedtime Mode or Sleep Mode to restrict unnecessary background sync and notifications.",
           "test": "Enable Bedtime Mode or Sleep Routine.",
-          "expectedResult": "Standby battery consumption improves overnight."
+          "expectedResult": "Standby battery consumption improves overnight.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -541,14 +661,26 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "No, every device on the Wi-Fi has lost internet access",
               "next": "step-router-isp"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-private-dns",
           "title": "Disable or Reconfigure Private DNS",
           "instruction": "Android has a built-in 'Private DNS' feature (DNS-over-TLS). If the configured DNS hostname is unreachable, Android blocks all internet connectivity.\n1. Go to Settings > Network & Internet (or Connections) > More connection settings > Private DNS.\n2. Change it from a custom hostname to 'Off' or 'Automatic'.\n3. Forget the Wi-Fi network and reconnect.",
           "test": "Open Chrome and visit a standard site.",
-          "expectedResult": "Websites load immediately and exclamation mark disappears."
+          "expectedResult": "Websites load immediately and exclamation mark disappears.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-router-isp",
@@ -559,7 +691,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
             "text": "See our complete Wi-Fi No Internet guide"
           },
           "test": "Test connectivity once the router finishes booting (2 minutes).",
-          "expectedResult": "Broadband link restores to all devices."
+          "expectedResult": "Broadband link restores to all devices.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -592,7 +730,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Even when stationary right next to the router",
               "next": "step-mac-randomization"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-band-steering",
@@ -611,7 +755,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "title": "Switch Wi-Fi MAC Address to Phone MAC",
           "instruction": "Android randomizes your MAC address by default for privacy. Some home routers with security tables repeatedly de-authenticate randomized MACs.\n1. Go to Settings > Wi-Fi > Tap the gear icon next to your network.\n2. Tap 'Advanced' or 'Privacy'.\n3. Change from 'Use randomized MAC' to 'Use device MAC'.",
           "test": "Reconnect and monitor connection stability for 30 minutes.",
-          "expectedResult": "DHCP lease stabilizes and disconnection stops."
+          "expectedResult": "DHCP lease stabilizes and disconnection stops.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -628,7 +778,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "SIM carrier provisioning deactivation",
         "Stuck cellular radio state"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/wifi-slow.html",
       "safetyWarning": null,
       "steps": [
         {
@@ -643,7 +793,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "No, both phone calls and internet are completely down",
               "next": "step-sim-carrier"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-apn-reset",
@@ -661,9 +817,16 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "title": "Check Carrier Plan and Data Cap Limits",
           "instruction": "1. Verify in Settings > Network & Internet > Data Warning & Limit that 'Set data limit' has not automatically disabled mobile data.\n2. Log into your cellular provider's app or call customer support to confirm your plan is active with positive balance.",
           "test": "Check carrier account balance and toggle Mobile Data switch in Quick Settings.",
-          "expectedResult": "Account provisioning verified."
+          "expectedResult": "Account provisioning verified.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: Mobile data not working"
     },
     {
       "id": "4g-5g-unavailable",
@@ -678,7 +841,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Power saving mode restricting 5G radio bands",
         "Local cell tower antenna maintenance"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/wifi-slow.html",
       "safetyWarning": null,
       "steps": [
         {
@@ -693,7 +856,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Network type is set to 5G/LTE, but device still connects to 2G/3G",
               "next": "step-sim-5g-upgrade"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-network-mode",
@@ -711,9 +880,16 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "title": "Audit SIM Card Revision and 5G Standalone Provisioning",
           "instruction": "SIM cards older than 4-5 years often lack the USIM profile required to authenticate on 5G Standalone (5G SA) networks. Contact your carrier to request an updated 5G SIM card or convert to an eSIM profile.",
           "test": "Insert SIM into another known 5G device in the same location to compare network band reception.",
-          "expectedResult": "Identified whether SIM upgrade or carrier profile update is required."
+          "expectedResult": "Identified whether SIM upgrade or carrier profile update is required.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: 4G or 5G unavailable"
     },
     {
       "id": "hotspot-not-working",
@@ -728,7 +904,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "WPA3 security incompatibility",
         "Data Saver mode active"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/wifi-slow.html",
       "safetyWarning": null,
       "steps": [
         {
@@ -743,23 +919,42 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Client devices connect successfully, but have no internet access",
               "next": "step-hotspot-data-saver"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-band-broadcast",
           "title": "Switch Hotspot Broadcast Band to 2.4 GHz and WPA2",
           "instruction": "Many older laptops, smart TVs, and IoT gadgets cannot see 5 GHz Wi-Fi hotspots or lack WPA3 handshake support.\n1. Go to Settings > Network & Internet > Hotspot & tethering > Wi-Fi hotspot.\n2. Under 'AP Band', change from '5.0 GHz' to '2.4 GHz'.\n3. Under 'Security', select 'WPA2-Personal'.",
           "test": "Scan for Wi-Fi on the connecting device.",
-          "expectedResult": "Hotspot SSID appears in the Wi-Fi list and connects."
+          "expectedResult": "Hotspot SSID appears in the Wi-Fi list and connects.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-hotspot-data-saver",
           "title": "Turn Off Android Data Saver Mode",
           "instruction": "Android's system Data Saver feature automatically blocks cellular packet forwarding across tethered interfaces.\n1. Go to Settings > Network & Internet > Data Saver > Turn OFF.\n2. Verify that your cellular plan permits mobile hotspot tethering (some unlimited plans require a separate hotspot add-on).",
           "test": "Connect a laptop and load a webpage.",
-          "expectedResult": "Internet routing flows smoothly through the hotspot."
+          "expectedResult": "Internet routing flows smoothly through the hotspot.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: Hotspot not working"
     },
     {
       "id": "slow-mobile-internet",
@@ -790,21 +985,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Slow everywhere, even outdoors in strong signal areas",
               "next": "step-carrier-services-reset"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-band-lte-toggle",
           "title": "Force LTE / 4G to Bypass Weak 5G Carrier Aggregation",
           "instruction": "In fringe coverage areas, phones cling to weak mid-band 5G signals with high packet loss instead of robust 4G LTE carrier aggregation.\n1. Go to Settings > Network & Internet > SIMs > Preferred network type.\n2. Switch to 'LTE / 4G' temporarily.\n3. Test download speed.",
           "test": "Run a speed test on fast.com.",
-          "expectedResult": "Throughput and latency improve substantially on LTE."
+          "expectedResult": "Throughput and latency improve substantially on LTE.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-carrier-services-reset",
           "title": "Update Carrier Services & Reset Network Settings",
           "instruction": "1. Open Google Play Store and update Carrier Services.\\n2. IMPORTANT WARNING: Resetting Mobile Network Settings will delete all saved Wi-Fi networks and passwords, paired Bluetooth devices, and custom APN/VPN configurations. Make sure you have your Wi-Fi passwords before doing this.\\n3. Go to Settings > System > Reset options > Reset Mobile Network Settings.\\n4. Restart phone.",
           "test": "Test mobile internet speed outdoors.",
-          "expectedResult": "Clean carrier handshake restores maximum cellular throughput."
+          "expectedResult": "Clean carrier handshake restores maximum cellular throughput.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -821,7 +1034,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Bent internal SIM slot contact pins",
         "Corrupted baseband modem firmware"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/wifi-slow.html",
       "safetyWarning": "SAFETY: Never force oversized SIM cards or cut nano-SIMs with scissors. Never poke needles into the SIM slot interior.",
       "steps": [
         {
@@ -836,23 +1049,42 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Suddenly out of nowhere on a phone that hadn't been touched",
               "next": "step-clean-contacts"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-realign-sim",
           "title": "Eject and Re-align SIM in Card Tray",
           "instruction": "1. Power off the phone.\n2. Insert an official SIM ejector tool straight into the ejector pinhole (never use needles, safety pins, or metal clips).\n3. Inspect the SIM card orientation; the angled notch must match the tray cutout perfectly.\n4. Ensure the card sits completely flush in the tray without bulging.",
           "test": "Push tray back gently until flush and power on.",
-          "expectedResult": "Phone detects SIM and displays carrier name."
+          "expectedResult": "Phone detects SIM and displays carrier name.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-clean-contacts",
           "title": "Clean Gold Contact Pads",
           "instruction": "Microscopic skin oils and pocket humidity create an insulating oxidation layer over gold SIM contact pads.\n1. Remove the SIM card.\n2. Gently wipe the gold contacts with a clean microfiber cloth slightly dampened with 99% isopropyl alcohol or a pencil eraser.\n3. Allow to dry completely (30 seconds) before reinserting.",
           "test": "Power on device and verify signal bars.",
-          "expectedResult": "Baseband modem authenticates SIM card."
+          "expectedResult": "Baseband modem authenticates SIM card.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: SIM not detected"
     },
     {
       "id": "no-service-or-emergency-calls-only",
@@ -867,7 +1099,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Corrupted network settings",
         "Blacklisted IMEI or unpaid account suspend"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/wifi-slow.html",
       "safetyWarning": null,
       "steps": [
         {
@@ -882,23 +1114,42 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "No, IMEI is blank, null, or shows 'Unknown'",
               "next": "step-baseband-hardware"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-radio-power-cycle",
           "title": "Re-register on Network Operator Manually",
           "instruction": "1. Go to Settings > Network & Internet > SIMs > Automatically select network > Turn OFF.\n2. Wait 30 seconds for available carrier networks to scan.\n3. Select your carrier manually from the list.\n4. Once registered, switch 'Automatically select network' back ON.",
           "test": "Check if signal bars reappear and status updates to your carrier name.",
-          "expectedResult": "Cellular registration successful."
+          "expectedResult": "Cellular registration successful.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-baseband-hardware",
           "title": "Baseband Modem Diagnostic Escalation",
           "instruction": "If the IMEI displays as blank, null, or unknown, the device baseband firmware may be corrupted or internal radio hardware may be malfunctioning. Verify in Settings > About phone > Baseband version. If baseband is unknown or IMEI is missing, carrier provisioning cannot complete and professional diagnostic service is advised.",
           "test": "Verify in Settings > About phone > Baseband version.",
-          "expectedResult": "Checks baseband firmware status to advise if hardware or carrier escalation is required."
+          "expectedResult": "Checks baseband firmware status to advise if hardware or carrier escalation is required.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: No service or emergency calls only"
     },
     {
       "id": "storage-full",
@@ -929,7 +1180,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "No, storage is filled by 'Apps' and 'System' categories",
               "next": "step-app-cache-audit"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-empty-trash",
@@ -940,14 +1197,26 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
             "text": "Read our complete guide to clearing hidden Android storage"
           },
           "test": "Check Settings > Storage.",
-          "expectedResult": "Reclaimed 5GB to 30GB+ of immediate flash storage."
+          "expectedResult": "Reclaimed 5GB to 30GB+ of immediate flash storage.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-app-cache-audit",
           "title": "Clear Bloated App Caches & Offline Downloads",
           "instruction": "Social apps and streaming tools cache gigabytes of video previews.\n1. Go to Settings > Apps > Sort by Size.\n2. Tap heavy apps (e.g. Chrome, TikTok, Instagram) > Storage & Cache > Tap 'Clear Cache' (do NOT tap 'Clear Storage/Data' unless you want to log out).\n3. Open Spotify / Netflix / YouTube and delete watched offline videos.",
           "test": "Confirm free storage exceeds 15% of device capacity.",
-          "expectedResult": "System warning dismisses and camera functions resume."
+          "expectedResult": "System warning dismisses and camera functions resume.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -980,7 +1249,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Storage has plenty of free space, but the UI still stutters",
               "next": "step-animation-cleaners"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-storage-headroom",
@@ -991,14 +1266,26 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
             "text": "See full performance diagnosis in our Android speed guide"
           },
           "test": "Free up at least 15% of total internal capacity and restart.",
-          "expectedResult": "Touch responsiveness and app launch speeds immediately recover."
+          "expectedResult": "Touch responsiveness and app launch speeds immediately recover.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-animation-cleaners",
           "title": "Uninstall Cleaner Apps & Optimize Window Animation Scale",
           "instruction": "1. Uninstall all third-party 'RAM Cleaner', 'Battery Doctor', and 'Speed Booster' apps. Android manages Linux memory automatically; cleaner apps force constant CPU cycles re-launching killed processes.\n2. Go to Settings > Developer options > Set 'Window animation scale', 'Transition animation scale', and 'Animator duration scale' to 0.5x.",
           "test": "Navigate between home screen and apps.",
-          "expectedResult": "Animations feel snappier and memory thrashing stops."
+          "expectedResult": "Animations feel snappier and memory thrashing stops.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -1015,7 +1302,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "App compatibility conflict with current Android OS version",
         "Corrupted local app database (SQLite)"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/android-make-phone-faster.html",
+      "relatedGuideTitle": "How to Make an Android Phone Faster (Guide)",
       "safetyWarning": null,
       "steps": [
         {
@@ -1030,21 +1318,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Only freezes in one specific application",
               "next": "step-app-storage-reset"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-update-webview",
           "title": "Update Android System WebView & Chrome",
           "instruction": "Almost all Android apps render web content, login forms, and social feeds using 'Android System WebView'. A bug in an outdated WebView version will cause multiple unrelated apps to freeze simultaneously.\n1. Open Google Play Store > Search for 'Android System WebView'.\n2. Tap 'Update'.\n3. Also update 'Google Chrome'.\n4. Restart your phone.",
           "test": "Open previously freezing apps.",
-          "expectedResult": "ANR ('Application Not Responding') dialogs cease completely."
+          "expectedResult": "ANR ('Application Not Responding') dialogs cease completely.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-app-storage-reset",
           "title": "Clear App Cache & Data for Misbehaving App",
           "instruction": "1. Go to Settings > Apps > [Problem App] > Storage & cache.\n2. Tap 'Clear Cache'.\n3. If freezing persists, tap 'Clear Storage / Data' (note: requires re-login).\n4. Check Play Store to ensure the app is on its latest build.",
           "test": "Launch the app and perform the previously freezing action.",
-          "expectedResult": "App runs smoothly with fresh local database."
+          "expectedResult": "App runs smoothly with fresh local database.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -1077,21 +1383,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Restarts when physically tapped or power button feels mushy/stuck",
               "next": "step-hardware-power-button"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-safe-mode-test",
           "title": "Boot Into Android Safe Mode",
           "instruction": "Safe Mode boots Android with all third-party apps disabled to isolate software crashes.\n1. Press and hold Power button until power menu appears.\n2. Touch and hold the 'Power off' or 'Restart' icon on screen until 'Reboot to Safe Mode' prompt appears. Tap OK.\n3. Use the phone in Safe Mode for 2–4 hours.",
           "test": "If no restarts occur in Safe Mode, a recently installed third-party app is triggering kernel panics. Uninstall recent apps.",
-          "expectedResult": "Isolates whether crash is caused by third-party software or firmware."
+          "expectedResult": "Isolates whether crash is caused by third-party software or firmware.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-hardware-power-button",
           "title": "Inspect Physical Power Button & Battery Health",
           "instruction": "1. Inspect the physical power key. If lint or sticky liquid holds the switch partially closed, the device repeatedly triggers the 10-second hardware force-restart.\n2. Rapidly click the power button 10-15 times to free any mechanical binding.",
           "test": "Observe device behavior over 24 hours.",
-          "expectedResult": "Hardware switch moves freely without unintended reboots."
+          "expectedResult": "Hardware switch moves freely without unintended reboots.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -1107,8 +1431,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Virtual RAM / RAM Plus / Memory Extension thrashing flash storage",
         "Memory leak in an active background service"
       ],
-      "relatedGuide": "/choose-ram.html",
-      "relatedGuideTitle": "How Much RAM Do You Really Need?",
+      "relatedGuide": "/android-make-phone-faster.html",
+      "relatedGuideTitle": "How to Make an Android Phone Faster (Guide)",
       "safetyWarning": null,
       "steps": [
         {
@@ -1123,12 +1447,18 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "No, but background apps close instantly when switching away",
               "next": "step-audit-running-services"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-disable-virtual-ram",
           "title": "Disable or Reduce Virtual RAM (RAM Plus / Memory Extension)",
-          "instruction": "Virtual RAM uses internal flash storage (UFS) as a swap file (zRAM swap). Flash memory is 10x–20x slower than real LPDDR5 RAM. When the OS swaps memory pages to flash, the CPU waits on I/O, causing stutter and premature app reloads.",
+          "instruction": "Android already compresses inactive memory pages inside fast physical DRAM using Linux zRAM. By contrast, OEM Virtual RAM features (RAM Plus / Memory Extension) allocate swap space on internal UFS flash storage, which has far higher latency and lower endurance than LPDDR RAM. Heavy swapping to flash can cause UI stutter and slower app switching.",
           "oemNotes": {
             "samsung": "Settings > Device care > Memory > RAM Plus > Turn OFF (requires restart).",
             "xiaomi": "Settings > Additional settings > Memory extension > Turn OFF.",
@@ -1142,7 +1472,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "title": "Inspect Running Services in Developer Options",
           "instruction": "1. Go to Settings > Developer options > Running services.\n2. Inspect real-time RAM usage by app and process.\n3. Identify any third-party app utilizing more than 500MB of RAM continuously and configure it to Restricted background usage.",
           "test": "Check memory pressure indicator.",
-          "expectedResult": "Memory distribution normalizes."
+          "expectedResult": "Memory distribution normalizes.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -1159,8 +1495,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Background downloads or screen recorders consuming GPU cycles",
         "Playing while fast-charging"
       ],
-      "relatedGuide": "/choose-ram.html",
-      "relatedGuideTitle": "Hardware Demands & Performance Explained",
+      "relatedGuide": "/android-make-phone-faster.html",
+      "relatedGuideTitle": "Android Performance & Thermal Throttling Guide",
       "safetyWarning": null,
       "steps": [
         {
@@ -1175,12 +1511,18 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Immediately upon starting the game (settings/driver bottleneck)",
               "next": "step-game-settings-tuning"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-thermal-throttle-fix",
           "title": "Mitigate Thermal Throttling & Bypass Charging",
-          "instruction": "When the CPU/GPU junction temperature reaches ~42-45°C, Android kernel governor cuts clock speeds in half.\n1. Remove phone case during prolonged gaming sessions.\n2. Never game while fast-charging. If your phone supports 'Bypass Charging' / 'Pause USB Power Delivery', enable it in Game Booster so current powers the motherboard directly without heating the battery.",
+          "instruction": "As battery and exterior surface temperatures climb into the ~40–45°C range (while internal SoC silicon temperatures run significantly higher), Android thermal governors step down CPU and GPU clock speeds to protect battery health and user comfort.\n1. Remove thick phone cases during prolonged gaming sessions.\n2. Never game while fast-charging. If your phone supports 'Bypass Charging' / 'Pause USB Power Delivery', enable it in Game Booster so external power runs the system directly with minimal battery heat.",
           "oemNotes": {
             "samsung": "Open Game Booster app > Settings > Turn ON 'Pause USB Power Delivery'.",
             "xiaomi": "Open Game Turbo > Performance settings > Balance thermals.",
@@ -1194,7 +1536,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "title": "Tune In-Game Graphic Presets and Shader Cache",
           "instruction": "1. Lower graphic details from 'Ultra' to 'Smooth/High', but keep Frame Rate at 'Extreme/90fps'. Lower resolution shaders reduce GPU load drastically.\n2. Ensure device has at least 10GB free internal storage for game asset caches.",
           "test": "Monitor gameplay responsiveness.",
-          "expectedResult": "Smooth 60/90 FPS with stable frame times."
+          "expectedResult": "Smooth 60/90 FPS with stable frame times.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -1211,7 +1559,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Missing runtime permissions for storage or media",
         "OS architecture incompatibility (64-bit only Android 14/15)"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/android-permissions.html",
+      "relatedGuideTitle": "Android App Permissions & Stability Troubleshooting",
       "safetyWarning": null,
       "steps": [
         {
@@ -1226,14 +1575,26 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Only when trying to attach photos, use camera, or open web links",
               "next": "step-runtime-permission-check"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-clear-app-cache",
           "title": "Clear App Cache and Verify Play Services",
           "instruction": "1. Go to Settings > Apps > [Crashing App] > Storage & cache > Tap 'Clear Cache'.\n2. Open Google Play Store > Search for 'Google Play services' > Ensure it is updated to latest build.\n3. Restart your phone.",
           "test": "Launch the crashing app.",
-          "expectedResult": "App opens cleanly without closing."
+          "expectedResult": "App opens cleanly without closing.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-runtime-permission-check",
@@ -1244,7 +1605,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
             "text": "See our complete guide on Android App Permissions"
           },
           "test": "Trigger the photo attachment or camera action again.",
-          "expectedResult": "Feature loads without security exception crash."
+          "expectedResult": "Feature loads without security exception crash.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -1277,21 +1644,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Displays 'Your device isn't compatible with this version'",
               "next": "step-compatibility-check"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-play-store-cache-wipe",
           "title": "Clear Google Play Store & Download Manager Cache",
           "instruction": "1. Go to Settings > Apps > Google Play Store > Storage & cache > Tap 'Clear Storage / Data'. (This is completely safe; it re-syncs with your Google account).\n2. In Settings > Apps > Tap 3 dots > Show system > Tap 'Download Manager' > Clear Cache.\n3. Restart phone.",
           "test": "Retry installing the app in Play Store.",
-          "expectedResult": "Download starts and APK completes installation."
+          "expectedResult": "Download starts and APK completes installation.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-compatibility-check",
           "title": "Verify OS Version & 64-Bit Chipset Requirements",
           "instruction": "Modern Android versions (Android 14+) drop 32-bit CPU library support. If an app was compiled exclusively for older 32-bit ARMv7 architectures or requires Android API level 34+, Google Play blocks installation by design.",
           "test": "Check app requirements on web Play Store.",
-          "expectedResult": "Identified hardware/software architecture requirements."
+          "expectedResult": "Identified hardware/software architecture requirements.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -1308,7 +1693,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Corrupted package installer cache",
         "Google account payment authorization flag"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/android-storage.html",
+      "relatedGuideTitle": "Android Storage & Play Store Space Management",
       "safetyWarning": null,
       "steps": [
         {
@@ -1323,21 +1709,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Downloads to 100% but installation phase aborts",
               "next": "step-package-installer-cache"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-clear-update-queue",
           "title": "Cancel Pending Queue & Check Network Download Preference",
           "instruction": "1. Open Google Play Store > Tap Profile Icon > Manage apps & device > Tap 'See recent updates'.\n2. Tap 'Cancel all' to break stuck concurrent download locks.\n3. Tap Profile Icon > Settings > Network preferences > App download preference > Choose 'Over any network'.\n4. Update apps individually one by one.",
           "test": "Tap update on a single small app.",
-          "expectedResult": "Update begins downloading immediately."
+          "expectedResult": "Update begins downloading immediately.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-package-installer-cache",
           "title": "Clear Package Installer Cache",
           "instruction": "1. Go to Settings > Apps > Tap 3 dots (or system filter) > Show system apps.\n2. Find 'Package Installer' > Storage & cache > Clear Cache.\n3. Ensure phone has at least 3GB free internal flash storage for delta patching.",
           "test": "Retry app update.",
-          "expectedResult": "Package installer writes update and completes."
+          "expectedResult": "Package installer writes update and completes.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -1369,7 +1773,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "No, notifications don't show up even after opening the app",
               "next": "step-notification-channel-audit"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-unrestricted-battery",
@@ -1388,7 +1798,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "title": "Check Android Notification Channels",
           "instruction": "Android categorizes notifications into separate 'Channels'. A channel may be accidentally set to 'Silent' or 'Delivered quietly'.\n1. Go to Settings > Apps > [App] > Notifications.\n2. Tap each notification category and ensure 'Alerting' / 'Pop on screen' is enabled.",
           "test": "Trigger notification event.",
-          "expectedResult": "Full sound and heads-up banner display."
+          "expectedResult": "Full sound and heads-up banner display.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -1420,21 +1836,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "App was recently installed or permissions were reset",
               "next": "step-post-notifications-permission"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-dnd-rules",
           "title": "Audit Do Not Disturb & Bedtime Schedules",
           "instruction": "1. Swipe down Quick Settings twice and ensure 'Do Not Disturb' is turned OFF.\n2. Go to Settings > Sound & Vibration > Do Not Disturb > Schedules > Verify no automatic calendar or bedtime rules are suppressing alerts.\n3. Under 'Apps that can interrupt DND', add critical messaging or security apps.",
           "test": "Turn off DND and send a test alert.",
-          "expectedResult": "Audio and visual banners restore immediately."
+          "expectedResult": "Audio and visual banners restore immediately.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-post-notifications-permission",
           "title": "Enable Android 13+ Notification Permission",
           "instruction": "Starting in Android 13, all apps require explicit POST_NOTIFICATIONS permission. If declined on first launch, Android completely mutes the app.\n1. Go to Settings > Apps > [Selected App] > Notifications.\n2. Toggle 'All [App] notifications' to ON.",
           "test": "Check notification history.",
-          "expectedResult": "Notifications appear on status bar and lockscreen."
+          "expectedResult": "Notifications appear on status bar and lockscreen.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -1467,21 +1901,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "No VPN running; app is stuck on standard home internet",
               "next": "step-wipe-app-data"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-vpn-bypass",
           "title": "Temporarily Disconnect VPN or AdBlocker",
           "instruction": "Many financial, banking, and streaming apps block connections if they detect a local TUN VPN interface or blocked analytics telemetry endpoints.\n1. Turn off active VPN apps.\n2. In Settings > Network & Internet > VPN > Ensure 'Always-on VPN' is off.",
           "test": "Re-open the stuck app.",
-          "expectedResult": "App authenticates and loads feed."
+          "expectedResult": "App authenticates and loads feed.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-wipe-app-data",
           "title": "Clear App Cache and Force Restart",
           "instruction": "1. Go to Settings > Apps > [Stuck App] > Tap 'Force Stop'.\n2. Tap Storage & cache > Tap 'Clear Cache'.\n3. Restart app.",
           "test": "Launch app fresh.",
-          "expectedResult": "Stuck loading spinner resolves."
+          "expectedResult": "Stuck loading spinner resolves.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -1497,8 +1949,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Airplane mode stuck state",
         "Corrupted Bluetooth cache and paired devices table"
       ],
-      "relatedGuide": "/windows-bluetooth.html",
-      "relatedGuideTitle": "Bluetooth Pairing & Audio Diagnosis",
+      "relatedGuide": "/android-make-phone-faster.html",
       "safetyWarning": null,
       "steps": [
         {
@@ -1513,23 +1964,42 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Turns on briefly then immediately shuts off",
               "next": "step-reset-network-bt"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-clear-bluetooth-cache",
           "title": "Clear Bluetooth System Service Cache",
           "instruction": "1. Go to Settings > Apps > Tap 3 dots (or filters) > Show system apps.\n2. Scroll down and tap 'Bluetooth' (or 'Bluetooth Legacy').\n3. Tap 'Force Stop'.\n4. Tap Storage & cache > Tap 'Clear Cache' and 'Clear Storage'.\n5. Restart phone.",
           "test": "Toggle Bluetooth switch in Quick Settings.",
-          "expectedResult": "Bluetooth radio turns on normally."
+          "expectedResult": "Bluetooth radio turns on normally.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-reset-network-bt",
           "title": "Reset Wi-Fi, Mobile & Bluetooth Settings",
           "instruction": "Corrupted paired device keys (link keys) in the Bluetooth stack can deadlock the radio controller.\\n1. Go to Settings > System > Reset options.\\n2. WARNING: Tapping Reset Mobile Network Settings / Reset Wi-Fi & Bluetooth will delete all saved Wi-Fi networks and passwords, paired Bluetooth accessories, and custom APN/VPN profiles. It does NOT erase personal photos, documents, or apps.\\n3. Confirm reset, then restart the phone.",
           "test": "Pair accessory fresh.",
-          "expectedResult": "Bluetooth hardware resets and connects."
+          "expectedResult": "Bluetooth hardware resets and connects.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: Bluetooth won't turn on"
     },
     {
       "id": "earbuds-wont-connect",
@@ -1543,7 +2013,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Desynced TWS (True Wireless Stereo) master/slave earbud pairing",
         "Stale pairing keys in phone Bluetooth cache"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/android-make-phone-faster.html",
       "safetyWarning": null,
       "steps": [
         {
@@ -1558,23 +2028,42 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "No, they only connect to this phone, but fail to handshake",
               "next": "step-hardware-earbud-reset"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-disconnect-other-devices",
           "title": "Disconnect from Secondary Bluetooth Hosts",
           "instruction": "Unless earbuds support Bluetooth Multipoint, they will stubbornly hold their RF connection to whichever device connected first.\n1. Turn off Bluetooth on your nearby laptop, tablet, or secondary phone.\n2. Place earbuds into charging case, close lid for 10 seconds, then reopen.",
           "test": "Tap earbud name in phone's Bluetooth settings.",
-          "expectedResult": "Handshake connects immediately."
+          "expectedResult": "Handshake connects immediately.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-hardware-earbud-reset",
           "title": "Factory Reset Earbuds & Unpair on Phone",
           "instruction": "1. On phone: Settings > Bluetooth > Tap gear icon next to earbuds > Tap 'Forget' / 'Unpair'.\n2. Place both earbuds in their charging case. Press and hold the case pairing button for 10-15 seconds until the LED flashes red/white (hardware factory reset).\n3. Re-pair fresh with your phone.",
           "test": "Open case and verify pop-up or pair in Bluetooth settings.",
-          "expectedResult": "Earbuds re-sync and audio streams reliably."
+          "expectedResult": "Earbuds re-sync and audio streams reliably.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: Earbuds won't connect"
     },
     {
       "id": "connected-bluetooth-without-sound",
@@ -1588,7 +2077,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Bluetooth Absolute Volume desync between phone and headphone firmware",
         "Audio output routing directed to another stream"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/android-make-phone-faster.html",
       "safetyWarning": null,
       "steps": [
         {
@@ -1603,23 +2092,42 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Audio plays silently with no sound anywhere",
               "next": "step-disable-absolute-volume"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-media-audio-profile",
           "title": "Enable Media Audio Profile in Bluetooth Device Settings",
           "instruction": "Android separates Bluetooth profiles for Calls (HFP) and Media (A2DP). If Media is unchecked, sound bypasses headphones.\n1. Go to Settings > Bluetooth.\n2. Tap the gear icon next to your connected device.\n3. Ensure the toggle for 'Media audio' is switched ON.",
           "test": "Play music in Spotify or YouTube.",
-          "expectedResult": "Sound routes immediately into earbuds."
+          "expectedResult": "Sound routes immediately into earbuds.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-disable-absolute-volume",
           "title": "Disable Bluetooth Absolute Volume in Developer Options",
           "instruction": "Bluetooth Absolute Volume syncs phone volume with accessory hardware volume. When firmware desyncs, volume gets stuck at 0%.\n1. Go to Settings > Developer options.\n2. Scroll down and turn ON 'Disable absolute volume'.\n3. Disconnect and reconnect your Bluetooth headset.",
           "test": "Adjust volume on both phone and physical headphone buttons.",
-          "expectedResult": "Full volume control restores."
+          "expectedResult": "Full volume control restores.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: Connected Bluetooth without sound"
     },
     {
       "id": "microphone-not-working",
@@ -1649,21 +2157,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Completely silent across all apps including voice recorder",
               "next": "step-global-mic-toggle"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-clean-mic-pinhole",
           "title": "Clean Bottom Microphone Pinhole Safely",
           "instruction": "Smartphones use two separate microphones: a primary mic at the bottom for handset calls, and a secondary mic at the top for speakerphone noise-cancellation.\n1. Inspect the tiny pinhole on the bottom edge near the USB-C port.\n2. Use a soft, dry toothbrush to gently sweep away packed lint. (NEVER insert metal pins, sewing needles, or toothpicks into mic holes, as this punctures the acoustic waterproof membrane).",
           "test": "Make a standard phone call in handset mode.",
-          "expectedResult": "Caller hears voice with clarity."
+          "expectedResult": "Caller hears voice with clarity.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-global-mic-toggle",
           "title": "Enable Global Microphone Access Switch",
           "instruction": "Starting in Android 12, Android introduced a global master kill-switch for camera and microphone sensors.\n1. Swipe down Quick Settings twice.\n2. Ensure 'Mic access' is turned ON (green/active).\n3. Go to Settings > Security & privacy > Privacy > Ensure 'Microphone access' is allowed.",
           "test": "Open Voice Recorder app and record a 5-second sample.",
-          "expectedResult": "Audio waveform animates and voice playback works."
+          "expectedResult": "Audio waveform animates and voice playback works.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -1679,7 +2205,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Water droplet trapped in speaker cavity after rain exposure",
         "Sound equalizer set to extreme attenuation"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/android-make-phone-faster.html",
       "safetyWarning": null,
       "steps": [
         {
@@ -1694,23 +2220,42 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Gradually over months (dust/debris buildup)",
               "next": "step-clean-speaker-grille"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-eject-water-sound",
           "title": "Eject Trapped Water Using Low-Frequency Audio",
           "instruction": "Surface tension holds water droplets across the micro-mesh of the speaker grille, dampening acoustic membrane movement.\n1. Open YouTube or Chrome and search for 'Speaker water eject 165Hz tone'.\n2. Play the tone at max volume for 60 seconds with the speaker grille pointed downwards.\n3. The acoustic vibration expels trapped droplets.",
           "test": "Play a normal song.",
-          "expectedResult": "Full speaker volume and fidelity recover."
+          "expectedResult": "Full speaker volume and fidelity recover.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-clean-speaker-grille",
           "title": "Clean Speaker Grille Mesh Safely",
           "instruction": "1. Use an ultra-soft, clean toothbrush or blue adhesive putty (Blu-Tack) gently pressed against the grille.\n2. The putty lifts dirt and pocket lint out of the tiny holes without pushing it deeper.\n3. Check Settings > Sound & vibration > Sound quality and effects > Enable Dolby Atmos.",
           "test": "Test ringer volume.",
-          "expectedResult": "Loud, clear speaker output."
+          "expectedResult": "Loud, clear speaker output.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: Speaker volume too low"
     },
     {
       "id": "touchscreen-unresponsive",
@@ -1725,7 +2270,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Android System UI crash freeze",
         "Separated digitizer flex cable after drop"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/android-make-phone-faster.html",
       "safetyWarning": "SAFETY WARNING: If touchscreen unresponsiveness occurred following water exposure or physical battery swelling (e.g. the screen glass is lifting from the phone frame), do NOT plug in a charger or press firmly against the display. Power down the device and seek hardware service.",
       "steps": [
         {
@@ -1740,23 +2285,42 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Responds slowly, or requires hard presses through screen protector",
               "next": "step-touch-sensitivity-setting"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-force-restart-digitizer",
           "title": "Perform a Hardware Forced Restart",
           "instruction": "If the Android touch driver or System UI thread hangs, software reboot via touchscreen is impossible.\n1. Press and hold Volume Down and Power buttons simultaneously for 10-15 seconds without letting go.\n2. Release buttons as soon as the phone vibrates and manufacturer logo appears.",
           "test": "Swipe lockscreen once reboot completes.",
-          "expectedResult": "Touch responsiveness restores completely."
+          "expectedResult": "Touch responsiveness restores completely.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-touch-sensitivity-setting",
           "title": "Enable Touch Sensitivity for Screen Protectors",
           "instruction": "Thick tempered glass increases digitizer capacitance gap.\n1. Go to Settings > Display > Scroll down to 'Touch sensitivity' (or 'Increase touch sensitivity') > Turn ON.\n2. Clean the screen surface with a microfiber cloth to remove oily films.",
           "test": "Type on keyboard.",
-          "expectedResult": "Light taps register accurately."
+          "expectedResult": "Light taps register accurately.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: Touchscreen unresponsive"
     },
     {
       "id": "screen-flickering",
@@ -1770,7 +2334,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Dynamic refresh rate (LTPO 1Hz–120Hz) switching bug",
         "Hardware ribbon cable micro-fracture"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/android-make-phone-faster.html",
       "safetyWarning": null,
       "steps": [
         {
@@ -1785,23 +2349,42 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "At all brightness levels or when refreshing apps",
               "next": "step-lock-refresh-rate"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-extra-dim-pwm",
           "title": "Disable 'Extra Dim' & Enable Anti-Flicker / DC Dimming",
           "instruction": "OLED panels control dimming by strobing the screen (PWM). At low levels, this causes noticeable strobe flicker.\n1. Swipe down Quick Settings > Turn OFF 'Extra Dim'.\n2. In Settings > Display > Look for 'DC Dimming' or 'Anti-flicker mode' (available on Xiaomi and OnePlus) > Turn ON.",
           "test": "Observe screen at 15% brightness in dark room.",
-          "expectedResult": "Flicker stops and backlight remains solid."
+          "expectedResult": "Flicker stops and backlight remains solid.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-lock-refresh-rate",
           "title": "Lock Motion Smoothness to Standard 60Hz",
           "instruction": "A bug in variable refresh rate (VRR / LTPO) governors causes screen voltage fluctuation when dynamically switching between 120Hz and 24Hz.\n1. Go to Settings > Display > Motion smoothness (or Refresh rate).\n2. Change from 'Adaptive' to 'Standard (60Hz)'.",
           "test": "Scroll through menus.",
-          "expectedResult": "Display renders at constant, flicker-free refresh frequency."
+          "expectedResult": "Display renders at constant, flicker-free refresh frequency.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: Screen flickering"
     },
     {
       "id": "incorrect-auto-brightness",
@@ -1815,7 +2398,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Corrupted adaptive brightness machine learning database",
         "Dirty top bezel area"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/android-make-phone-faster.html",
       "safetyWarning": null,
       "steps": [
         {
@@ -1830,23 +2413,42 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "No, screen is clear glass, but brightness adjustments are erratic",
               "next": "step-reset-adaptive-brightness"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-sensor-obstruction",
           "title": "Inspect Ambient Light Sensor Bezel",
           "instruction": "The ambient light sensor is located under the OLED display or near the top earpiece. Screen protectors with black borders frequently shade the sensor by 80%, tricking Android into believing you are in a dark room.",
           "test": "Shine a flashlight directly onto the top bezel area. If brightness jumps up, the sensor is blocked.",
-          "expectedResult": "Sensor verified; reposition or replace protector."
+          "expectedResult": "Sensor verified; reposition or replace protector.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-reset-adaptive-brightness",
           "title": "Reset Adaptive Brightness Machine Learning Model",
           "instruction": "Android learns your brightness preferences over time via Device Health Services. If miscalibrated:\n1. Go to Settings > Apps > Tap Show system apps > 'Device Health Services'.\n2. Tap Storage & cache > Tap 'Manage space' > Tap 'Reset adaptive brightness'.\n3. Manually adjust slider in different lighting conditions for 2 days to retrain.",
           "test": "Move from indoor light to outdoor sunlight.",
-          "expectedResult": "Screen adapts smoothly without abrupt jumping."
+          "expectedResult": "Screen adapts smoothly without abrupt jumping.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: Incorrect auto-brightness"
     },
     {
       "id": "screen-timeout-issues",
@@ -1861,7 +2463,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Third-party app holding a WAKE_LOCK",
         "Face detection 'Keep screen on while viewing' failing"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/android-make-phone-faster.html",
       "safetyWarning": null,
       "steps": [
         {
@@ -1876,14 +2478,26 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Turns off prematurely within seconds while reading",
               "next": "step-screen-attention"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-stay-awake-toggle",
           "title": "Turn Off 'Stay Awake' in Developer Options",
           "instruction": "1. Go to Settings > Developer options.\n2. Find 'Stay awake (Screen will never sleep while charging)' > Turn OFF.\n3. In Settings > Display > Screen timeout > Set to 1 or 2 minutes.",
           "test": "Plug phone in and leave idle for 2 minutes.",
-          "expectedResult": "Screen locks and sleeps automatically."
+          "expectedResult": "Screen locks and sleeps automatically.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-screen-attention",
@@ -1896,7 +2510,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "test": "Read a long webpage without touching screen.",
           "expectedResult": "Screen remains illuminated while your eyes are detected."
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: Screen timeout issues"
     },
     {
       "id": "accidental-pocket-touches",
@@ -1910,7 +2525,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "'Double tap to wake' triggered by fabric moisture",
         "Always-on fingerprint sensor scanning fabric"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/android-make-phone-faster.html",
       "safetyWarning": null,
       "steps": [
         {
@@ -1925,7 +2540,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Turned on, but pocket still wakes screen",
               "next": "step-disable-double-tap"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-enable-pocket-mode",
@@ -1944,9 +2565,16 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "title": "Disable 'Double Tap to Wake' & 'Lift to Wake'",
           "instruction": "Thin or moist pocket fabric conducts touch capacitance.\n1. Go to Settings > Advanced features > Motions and gestures (or Lock Screen settings).\n2. Turn OFF 'Double tap to wake' and 'Lift to wake'.",
           "test": "Carry phone in pocket during a 10-minute walk.",
-          "expectedResult": "Zero accidental unlocks or pocket dials."
+          "expectedResult": "Zero accidental unlocks or pocket dials.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: Accidental pocket touches"
     },
     {
       "id": "suspicious-pop-up-ads",
@@ -1976,7 +2604,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Only when Google Chrome is open",
               "next": "step-chrome-notification-spam"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-find-overlay-app",
@@ -1987,14 +2621,26 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
             "text": "Learn how overlay permissions work in our security guide"
           },
           "test": "Return to home screen and observe for 30 minutes.",
-          "expectedResult": "System pop-up ads vanish permanently."
+          "expectedResult": "System pop-up ads vanish permanently.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-chrome-notification-spam",
           "title": "Clear Chrome Malicious Notification Subscriptions",
           "instruction": "Rogue websites trick users into clicking 'Allow' on push notification alerts that spoof system virus warnings.\n1. Open Google Chrome > Tap 3 dots > Settings > Notifications > In-app notification settings (or Site settings > Notifications).\n2. Review 'Allowed' websites. Delete and block any unfamiliar URLs.\n3. Clear Chrome cache.",
           "test": "Observe notification shade.",
-          "expectedResult": "Fake virus warning notifications stop completely."
+          "expectedResult": "Fake virus warning notifications stop completely.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -2026,21 +2672,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "From browsing or sideloaded APK (potential malware)",
               "next": "step-device-admin-removal"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-disable-carrier-manager",
           "title": "Disable Carrier Bloatware Installers (DT Ignite / App Selector)",
           "instruction": "Carriers bundle background services that silently install sponsored games and apps.\n1. Go to Settings > Apps > Tap Show system apps.\n2. Search for 'Mobile Services Manager', 'DT Ignite', 'App Selector', or 'Carrier Hub'.\n3. Tap 'Disable' and 'Force Stop'.\n4. Uninstall any unwanted games from your home screen.",
           "test": "Check app drawer after next restart.",
-          "expectedResult": "Zero unauthorized app downloads occur."
+          "expectedResult": "Zero unauthorized app downloads occur.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-device-admin-removal",
           "title": "Revoke Rogue Device Admin Apps and Run Play Protect",
           "instruction": "Malware protects itself from uninstallation by registering as a Device Administrator.\n1. Go to Settings > Security & privacy > More security settings > 'Device admin apps'.\n2. Deactivate any unfamiliar apps.\n3. Open Google Play Store > Tap Profile Icon > Play Protect > Tap 'Scan'.\n4. Uninstall flagged APKs in Safe Mode.",
           "test": "Verify clean scan.",
-          "expectedResult": "Malicious payload removed from device storage."
+          "expectedResult": "Malicious payload removed from device storage.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -2072,7 +2736,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Lock down permissions on a specific suspicious app",
               "next": "step-individual-app-permission"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-privacy-dashboard-audit",
@@ -2083,14 +2753,26 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
             "text": "See our complete guide on Android App Permissions"
           },
           "test": "Verify sensor indicator dots on status bar.",
-          "expectedResult": "Background sensor harvesting blocked."
+          "expectedResult": "Background sensor harvesting blocked.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-individual-app-permission",
           "title": "Enable 'Auto-Revoke Unused Permissions'",
           "instruction": "1. Go to Settings > Apps > [App Name] > Permissions.\n2. Revoke sensitive permissions (Contacts, SMS, Phone).\n3. Turn ON 'Pause app activity if unused' (Android automatically removes all permissions if you don't open the app for a few months).",
           "test": "Open app to ensure core function works without excessive scopes.",
-          "expectedResult": "App functions securely with minimal privileges."
+          "expectedResult": "App functions securely with minimal privileges.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -2122,7 +2804,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Only when connected to home Wi-Fi (router DNS hijacking)",
               "next": "step-router-dns-audit"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-chrome-search-engine-reset",
@@ -2133,14 +2821,26 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
             "text": "Read our guide to clearing browser cache and data"
           },
           "test": "Search for a query in Chrome.",
-          "expectedResult": "Direct Google results appear without intermediary redirects."
+          "expectedResult": "Direct Google results appear without intermediary redirects.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-router-dns-audit",
           "title": "Audit Router DNS and Enable Android Private DNS",
           "instruction": "Compromised home routers have their WAN DNS redirected to rogue resolver IPs.\n1. Enable Android Private DNS: Settings > Network & Internet > Private DNS > Enter 'dns.google' or 'one.one.one.one'.\n2. Log into your home router admin portal and verify DNS servers are set to legitimate resolvers (e.g. 8.8.8.8 or 1.1.1.1).",
           "test": "Test web browsing on home Wi-Fi.",
-          "expectedResult": "Encrypted DNS-over-TLS prevents local network redirection."
+          "expectedResult": "Encrypted DNS-over-TLS prevents local network redirection.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -2172,25 +2872,43 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "More than 15GB free, but update still throws an error",
               "next": "step-wipe-cache-recovery"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-free-update-space",
           "title": "Free Up 10GB–15GB for A/B Seamless Partition Staging",
           "instruction": "Modern Android uses A/B partition systems. The phone extracts and writes the entire new operating system onto inactive partition B while you use partition A. This requires at least 8GB–12GB of free internal space.",
           "test": "Clear space and re-initiate update in Settings > System update.",
-          "expectedResult": "OTA package extracts and installs successfully."
+          "expectedResult": "OTA package extracts and installs successfully.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-wipe-cache-recovery",
-          "title": "Clear System Cache Partition in Recovery Mode",
-          "instruction": "Temporary installation files from previous update attempts can block verification.\\n1. Power off device completely.\\n2. Hold Volume Up + Power until Recovery Mode screen appears.\\n3. CAUTION: Use the volume keys to highlight Wipe Cache Partition (or Clear Cache). Do NOT select Wipe data / factory reset unless you intend to completely erase all personal files, photos, and apps.\\n4. Press Power to confirm, then select Reboot system now.",
+          "title": "Clear System Cache Partition (Samsung / Legacy Recovery) or Reboot",
+          "instruction": "Temporary installation files from previous update attempts can block verification.\n1. Note on device differences: Samsung One UI and older A-only Android phones include 'Wipe Cache Partition' in Recovery Mode. Modern A/B seamless-update phones (Google Pixel, Motorola, OnePlus, Nothing) removed the /cache partition and do NOT display this option—on those devices, skip directly to 'Reboot system now' or retry the update over Wi-Fi.\n2. To check Recovery Mode: power off completely, then hold Volume Up + Power (some models require USB connected to a PC).\n3. CAUTION: Only highlight 'Wipe Cache Partition' if present. Do NOT select 'Wipe data / factory reset' unless you have a complete backup and intend to erase all personal files, photos, and apps.\n4. Confirm, then select 'Reboot system now'.",
           "crossLink": {
             "url": "/android-backup-reset.html",
             "text": "Review our Android Backup Guide before performing recovery actions"
           },
           "test": "Check for system update fresh.",
-          "expectedResult": "Update verifies digital signature and installs."
+          "expectedResult": "Update verifies digital signature and installs.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -2222,21 +2940,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Download speed is just agonizingly slow",
               "next": "step-download-speed-fix"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-clear-google-services-framework",
           "title": "Clear Google Services Framework & System Update Cache",
           "instruction": "1. Go to Settings > Apps > Tap Show system apps.\n2. Find 'Google Services Framework' > Storage & cache > Tap 'Clear Cache'.\n3. Find 'System Update' (or 'Software Update') > Clear Cache.\n4. Connect to charger and restart phone.",
           "test": "Return to Settings > System update and tap 'Check for update'.",
-          "expectedResult": "Download starts fresh from 0% and completes."
+          "expectedResult": "Download starts fresh from 0% and completes.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-download-speed-fix",
           "title": "Verify Unmetered Wi-Fi Network Setting",
           "instruction": "If your home Wi-Fi network is marked as 'Metered' in Android settings, the OS halts background OTA downloads.\n1. Go to Settings > Network & Internet > Wi-Fi > Tap gear icon next to your network.\n2. Tap 'Advanced' > 'Network usage' > Select 'Treat as unmetered'.",
           "test": "Check download progress.",
-          "expectedResult": "Download accelerates to full broadband bandwidth."
+          "expectedResult": "Download accelerates to full broadband bandwidth.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -2268,25 +3004,43 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "No, phone reboots constantly every 5 seconds (hard bootloop)",
               "next": "step-hard-bootloop-escalation"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-recovery-wipe-cache",
-          "title": "Wipe Cache Partition in Recovery Mode",
-          "instruction": "1. Connect phone via USB cable to a PC (many modern Androids require USB connection to enter recovery mode).\\n2. Power off, then hold Volume Up + Power until Recovery appears.\\n3. CAUTION: Select Wipe Cache Partition (this clears temporary system files while preserving personal data).\\n4. Do NOT choose Wipe data / factory reset unless you have exhausted all recovery options and understand all internal files will be deleted.\\n5. Select Reboot system now.",
+          "title": "Check Recovery Mode (Wipe Cache Partition Where Supported)",
+          "instruction": "1. Connect phone via USB cable to a PC if required by your model (Samsung and some modern Androids require USB connection to enter recovery mode).\n2. Power off, then hold Volume Up + Power until Recovery appears.\n3. If your device is Samsung or an older A-only model that lists 'Wipe Cache Partition', select it (this clears temporary system cache while preserving personal data). Modern A/B devices (Google Pixel, OnePlus, Motorola) do not have a Wipe Cache Partition option—select 'Reboot system now' or try Safe Mode / the manufacturer's official PC rescue tool instead.\n4. Do NOT choose 'Wipe data / factory reset' unless you have exhausted all recovery options and understand all local files will be erased.",
           "crossLink": {
             "url": "/android-backup-reset.html",
             "text": "Read our guide on backup and recovery before proceeding"
           },
           "test": "Allow 5-10 minutes for system boot initialization.",
-          "expectedResult": "Device boots successfully into lockscreen."
+          "expectedResult": "Device boots successfully into lockscreen.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-hard-bootloop-escalation",
           "title": "Service Center Firmware Re-flash",
           "instruction": "A continuous loop without recovery access indicates corrupted primary bootloader (U-Boot/ABOOT) partitions or failed eMMC/UFS memory controller. Authorized service tools (Samsung Smart Switch Emergency Recovery, Google Android Flash Tool) can re-flash stock factory images.",
           "test": "Connect to PC and verify if device is recognized in fastboot/download mode.",
-          "expectedResult": "Stock firmware flashed or motherboard serviced."
+          "expectedResult": "Stock firmware flashed or motherboard serviced.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -2318,21 +3072,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Started spontaneously after a recent app update",
               "next": "step-uninstall-google-updates"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-reset-default-launcher",
           "title": "Revert to Stock Factory Home Launcher in Safe Mode",
           "instruction": "1. Boot into Safe Mode: Hold Power > Long-press 'Power off' > Reboot to Safe Mode.\n2. In Safe Mode: Go to Settings > Apps > Default apps > 'Home app' > Select the stock OEM launcher (One UI Home, Pixel Launcher, System Launcher).\n3. Uninstall the third-party launcher causing the crash.\n4. Reboot normally.",
           "test": "Verify home screen stability.",
-          "expectedResult": "System UI operates without crashing."
+          "expectedResult": "System UI operates without crashing.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-uninstall-google-updates",
           "title": "Uninstall Updates to Google App & Android System WebView",
           "instruction": "The System UI relies heavily on Google app search bars and WebView libraries.\n1. Go to Settings > Apps > 'Google' > Tap 3 dots in upper corner > Tap 'Uninstall updates'.\n2. Do the same for 'Android System WebView'.\n3. Restart device.",
           "test": "Swipe notification bar down.",
-          "expectedResult": "System UI crash loop stops."
+          "expectedResult": "System UI crash loop stops.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -2364,21 +3136,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Fails across ALL apps with black screen (hardware resource lock)",
               "next": "step-release-camera-lock"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-clear-camera-app-data",
           "title": "Clear Camera App Storage and Cache",
           "instruction": "1. Go to Settings > Apps > Camera.\\n2. Tap Force Stop.\\n3. Tap Storage & cache > Tap Clear Storage and Clear Cache (NOTE: This resets camera presets and shooting modes to factory defaults; your saved photos in the gallery are NOT deleted).\\n4. Relaunch Camera.",
           "test": "Open stock Camera app.",
-          "expectedResult": "Viewfinder activates instantly."
+          "expectedResult": "Viewfinder activates instantly.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-release-camera-lock",
           "title": "Release Camera Hardware Resource Lock & Check Safe Mode",
           "instruction": "Android allows only one process to access the Camera HAL (Hardware Abstraction Layer) at a time. If an app hangs while holding the lock, all other apps are locked out.\n1. Turn off Flashlight.\n2. Restart phone into Safe Mode to confirm no rogue background video app is monopolizing the sensor.\n3. If camera fails in Safe Mode, the sensor module has hardware failure.",
           "test": "Open Camera in Safe Mode.",
-          "expectedResult": "Camera sensor activates."
+          "expectedResult": "Camera sensor activates.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -2394,7 +3184,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Third-party lens protective glass caps refracting light",
         "Stuck voice coil motor (VCM) autofocus mechanism"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/android-transfer-photos.html",
       "safetyWarning": null,
       "steps": [
         {
@@ -2409,23 +3199,42 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Lens stays stuck in macro focus and won't focus on distance (or vice versa)",
               "next": "step-vcm-autofocus-unstuck"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-clean-lens-oil",
           "title": "Clean Lens Sapphire Glass and Remove Camera Protectors",
           "instruction": "1. Skin oils on the camera glass cause severe diffraction streaks in photos.\n2. Wipe with a dry, clean microfiber cloth.\n3. Remove cheap adhesive 'glass camera lens protectors'; they create internal reflections and block autofocus time-of-flight (ToF) sensors.",
           "test": "Take a photo pointing toward a light source.",
-          "expectedResult": "Crisp contrast and sharpness restored."
+          "expectedResult": "Crisp contrast and sharpness restored.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-vcm-autofocus-unstuck",
           "title": "Free Stuck Voice Coil Motor (VCM)",
           "instruction": "Smartphones use microscopic electromagnetic springs (Voice Coil Motors) to slide lens elements. After a mechanical drop, the lens carriage can stick.\n1. Open Camera app.\n2. Gently tap the side of the phone against the palm of your hand.\n3. Toggle between 1x, 3x telephoto, and 0.6x ultrawide lenses to reset motor coils.",
           "test": "Tap near object on screen to trigger autofocus.",
-          "expectedResult": "Autofocus snaps into sharp lock."
+          "expectedResult": "Autofocus snaps into sharp lock.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: Blurry photos"
     },
     {
       "id": "flashlight-unavailable",
@@ -2439,7 +3248,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Thermal throttling protection active due to phone temperature",
         "Battery level below critical reserve threshold (typically under 5–15%)"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/android-transfer-photos.html",
       "safetyWarning": null,
       "steps": [
         {
@@ -2454,23 +3263,42 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Battery is high and phone is cool, but tile says 'Camera in use'",
               "next": "step-force-close-camera-flashlight"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-thermal-battery-threshold",
           "title": "Cool Phone or Recharge Past 15%",
           "instruction": "Android power management automatically disables the high-current LED driver when the battery drops below 5% or when battery temperature crosses 42°C to prevent thermal runaway.",
           "test": "Plug phone in and let cool down for 10 minutes.",
-          "expectedResult": "Flashlight toggle unlocks."
+          "expectedResult": "Flashlight toggle unlocks.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-force-close-camera-flashlight",
           "title": "Close Camera Apps and Restart MediaServer",
           "instruction": "1. Open Recent Apps and swipe away all camera and video apps.\n2. Go to Settings > Apps > Camera > Force Stop.\n3. Toggle Flashlight tile.",
           "test": "Tap Flashlight in Quick Settings.",
-          "expectedResult": "Torch illuminates normally."
+          "expectedResult": "Torch illuminates normally.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: Flashlight unavailable"
     },
     {
       "id": "missing-gallery-photos",
@@ -2500,14 +3328,26 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Photos are on the phone storage but Gallery doesn't show them",
               "next": "step-media-scanner-nomedia"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-google-photos-cloud-check",
           "title": "Verify Google Photos Cloud Originals",
           "instruction": "The 'Free up space' tool deliberately deletes local copies from phone flash storage after confirming they are safely backed up to your Google account.\n1. Open Google Photos.\n2. Tap the photo and tap 'Download' to restore original file to local device storage.",
           "test": "Check local Gallery app.",
-          "expectedResult": "Photo re-appears in local Camera album."
+          "expectedResult": "Photo re-appears in local Camera album.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-media-scanner-nomedia",
@@ -2518,7 +3358,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
             "text": "See full explanation in our Android Storage guide"
           },
           "test": "Open Gallery.",
-          "expectedResult": "All photo albums populate properly."
+          "expectedResult": "All photo albums populate properly.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -2550,7 +3396,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "No notification appears at all (only battery charges silently)",
               "next": "step-data-cable-check"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-switch-usb-mode",
@@ -2561,14 +3413,26 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
             "text": "Read our complete photo transfer walkthrough"
           },
           "test": "Open 'This PC' in Windows File Explorer.",
-          "expectedResult": "Phone storage icon appears with internal storage drive."
+          "expectedResult": "Phone storage icon appears with internal storage drive.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-data-cable-check",
           "title": "Replace Charge-Only Cable with a 4-Wire USB Data Cable",
           "instruction": "Many cheap charging cords and power bank cables only contain 2 wires (+5V and GND) and omit the D+ and D- twisted data pair. Use the original phone manufacturer cable or a certified USB data cable.",
           "test": "Connect using a known data cable directly into a motherboard rear USB port.",
-          "expectedResult": "Computer chimes and recognizes MTP hardware."
+          "expectedResult": "Computer chimes and recognizes MTP hardware.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -2600,21 +3464,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Connecting to a Windows PC",
               "next": "step-windows-unlock-screen"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-mac-openmtp",
           "title": "Install OpenMTP on macOS",
           "instruction": "macOS does not natively support Android's MTP protocol in Finder.\n1. Download OpenMTP (open source) or official Android File Transfer on your Mac.\n2. Close any conflicting apps like Google Drive or Smart Switch.\n3. Unlock your phone before plugging in USB cable.",
           "test": "Open OpenMTP on Mac.",
-          "expectedResult": "Complete internal storage folder directory populates."
+          "expectedResult": "Complete internal storage folder directory populates.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-windows-unlock-screen",
           "title": "Unlock Screen and Keep Display Awake During Transfer",
           "instruction": "1. Android closes USB data streams the moment the device locks.\n2. Keep your screen unlocked while transferring files.\n3. For files larger than 4GB, transfer in smaller batches or use Quick Share / local Wi-Fi.",
           "test": "Drag and drop a 1GB file.",
-          "expectedResult": "File transfer completes smoothly."
+          "expectedResult": "File transfer completes smoothly.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -2646,27 +3528,45 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Fails after partial download",
               "next": "step-storage-space-downloads"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-download-manager-reset",
           "title": "Reset Android System Download Manager",
           "instruction": "All Android browsers pass file transfers to the background 'Download Manager' service.\n1. Go to Settings > Apps > Tap Show system apps.\n2. Find 'Download Manager' > Storage & cache > Tap 'Clear Storage' and 'Clear Cache'.\n3. Ensure the app is 'Enabled'.\n4. Restart phone.",
           "test": "Download a sample PDF in Chrome.",
-          "expectedResult": "Download completes and saves to /Download."
+          "expectedResult": "Download completes and saves to /Download.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-storage-space-downloads",
           "title": "Verify Free Storage in Download Location",
           "instruction": "If free storage is below 500MB, Android rejects incoming file streams.\n1. Open Google Files > Delete large temporary files.\n2. Ensure at least 2GB free space.",
           "test": "Retry download.",
-          "expectedResult": "File finishes downloading completely."
+          "expectedResult": "File finishes downloading completely.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
     {
       "id": "nearby-sharing-not-working",
-      "title": "Nearby sharing not working",
+      "title": "Quick Share (Nearby Share) not working",
       "category": "usb-sharing",
       "categoryName": "USB, Files and Sharing",
       "severity": "low",
@@ -2676,7 +3576,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Visibility setting set to 'Contacts only' while sender is unsaved",
         "VPN active on either device blocking Wi-Fi Direct peer-to-peer"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/android-transfer-photos.html",
+      "relatedGuideTitle": "How to Transfer Photos & Files From Android",
       "safetyWarning": null,
       "steps": [
         {
@@ -2691,21 +3592,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Discovered, but file transfer rejects or aborts",
               "next": "step-disable-vpns-wifi-direct"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-quick-share-visibility",
           "title": "Change Quick Share Visibility to 'Everyone for 10 minutes'",
           "instruction": "1. On the recipient phone, swipe down Quick Settings and tap 'Quick Share'.\n2. Change device visibility from 'Contacts only' to 'Everyone' (or 'Everyone for 10 minutes').\n3. Ensure Wi-Fi, Bluetooth, and Location are turned ON on BOTH phones.",
           "test": "Search for recipient on sender phone.",
-          "expectedResult": "Recipient avatar appears instantly."
+          "expectedResult": "Recipient avatar appears instantly.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-disable-vpns-wifi-direct",
           "title": "Turn Off VPN and Low Power Mode",
           "instruction": "Quick Share creates a local high-speed Wi-Fi Direct peer-to-peer tunnel. Active VPNs block local subnet routing.\n1. Turn off VPNs on both devices.\n2. Keep screens awake on both phones during transfer.",
           "test": "Send a 50MB video.",
-          "expectedResult": "High-speed Wi-Fi Direct transfer completes."
+          "expectedResult": "High-speed Wi-Fi Direct transfer completes.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -2721,7 +3640,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Outdated A-GPS satellite ephemeris data cache",
         "Metal or magnetic phone case interfering with compass"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/wifi-no-internet.html",
       "safetyWarning": null,
       "steps": [
         {
@@ -2736,23 +3655,42 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Location is accurate, but beam points in the wrong direction",
               "next": "step-calibrate-compass"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-enable-google-location-accuracy",
           "title": "Enable Google Location Accuracy & Refresh A-GPS",
           "instruction": "Standalone satellite GPS takes several minutes to lock. Assisted GPS (A-GPS) uses cellular towers and Wi-Fi beacons for instant triangulated lock.\n1. Go to Settings > Location > Location services > 'Google Location Accuracy' > Turn ON.\n2. Remove any metallic or magnetic wallet cases.\n3. Open Google Maps, tap the blue dot, and tap 'Calibrate'.",
           "test": "Walk outdoors with clear view of sky.",
-          "expectedResult": "Blue dot shrinks to tight 3-5 meter accuracy."
+          "expectedResult": "Blue dot shrinks to tight 3-5 meter accuracy.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-calibrate-compass",
           "title": "Calibrate Magnetometer (Figure-8 Motion)",
           "instruction": "Internal compass sensors get magnetized over time.\n1. Open Google Maps.\n2. Move the phone through the air in a smooth figure-8 motion three times.\n3. Compass accuracy indicator updates to 'High'.",
           "test": "Rotate phone while standing in place.",
-          "expectedResult": "Blue directional beam matches facing direction."
+          "expectedResult": "Blue directional beam matches facing direction.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: GPS inaccurate"
     },
     {
       "id": "calls-dropping",
@@ -2766,7 +3704,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Carrier network IMS registration loss",
         "Accidental cheek touch hanging up due to malfunctioning proximity sensor"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/wifi-no-internet.html",
       "safetyWarning": null,
       "steps": [
         {
@@ -2781,23 +3719,42 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Screen lights up during call and cheek touches 'End Call'",
               "next": "step-proximity-sensor-audit"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-wifi-calling-priority",
           "title": "Configure Wi-Fi Calling Preferred Handover",
           "instruction": "When cell reception is weak, phones struggle with VoLTE handoffs.\n1. Go to Settings > Network & Internet > SIMs (or Connections) > 'Wi-Fi Calling'.\n2. Turn ON 'Wi-Fi Calling'.\n3. Under Calling preference, select 'Call over Wi-Fi' when indoors.",
           "test": "Place a 10-minute test call indoors.",
-          "expectedResult": "Call stays crystal clear without drops."
+          "expectedResult": "Call stays crystal clear without drops.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-proximity-sensor-audit",
           "title": "Verify Virtual Proximity Sensor",
           "instruction": "Many modern phones use an ultrasound 'Virtual Proximity Sensor'. Screen protectors covering the top bezel or holding the phone at a tilt cause the screen to turn back on during calls, resulting in cheek touches ending the call.\n1. Hold phone vertical to ear.\n2. Clean top earpiece area.",
           "test": "Make a call and verify screen stays completely black when near ear.",
-          "expectedResult": "Screen stays off and cheek touches stop."
+          "expectedResult": "Screen stays off and cheek touches stop.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: Calls dropping"
     },
     {
       "id": "microphone-problems-during-calls",
@@ -2811,7 +3768,7 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Corrupted carrier VoLTE HD Voice AMR-WB codec stream",
         "Microphone hole partially blocked by pocket lint"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/wifi-no-internet.html",
       "safetyWarning": "Never poke needles or metal wires into microphone pinholes.",
       "steps": [
         {
@@ -2826,23 +3783,42 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Sounds robotic / cutting in and out across all calls",
               "next": "step-volte-toggle"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-check-case-top-mic",
           "title": "Inspect Top Secondary Noise-Cancellation Mic & Case Cutout",
           "instruction": "Smartphones use a secondary microphone on the top edge to sample ambient noise and subtract it from your voice. If an ill-fitting phone case blocks this hole, the algorithm mistakenly subtracts your voice!\n1. Inspect top edge pinhole and keep fingers clear.\n2. Use a soft, dry toothbrush to clean lint from bottom and top mic pinholes.",
           "test": "Call with case removed.",
-          "expectedResult": "Voice transmits cleanly with full natural clarity."
+          "expectedResult": "Voice transmits cleanly with full natural clarity.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-volte-toggle",
           "title": "Toggle VoLTE / Enhanced Calling Mode",
           "instruction": "If the carrier HD voice codec stream has high jitter, your voice degrades into digital robotic artifacts.\n1. Go to Settings > Network & Internet > Mobile Network > Toggle 'VoLTE' or 'HD Calling' off and back on.\n2. If available, test Wi-Fi Calling.",
           "test": "Place a test call to landline or mobile.",
-          "expectedResult": "Audio stream stabilizes."
+          "expectedResult": "Audio stream stabilizes.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
-      ]
+      ],
+      "relatedGuideTitle": "SMCyvera Guide: Microphone problems during calls"
     },
     {
       "id": "alarm-not-ringing",
@@ -2856,7 +3832,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "Third-party clock app put to sleep by aggressive OEM battery optimization",
         "Do Not Disturb configured to block alarms"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/android-permissions.html",
+      "relatedGuideTitle": "Android Permissions & Background Alarm Controls",
       "safetyWarning": null,
       "steps": [
         {
@@ -2871,21 +3848,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Using the stock Google / Samsung Clock app",
               "next": "step-alarm-volume-dnd-check"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-third-party-alarm-battery",
           "title": "Grant 'Unrestricted' Battery & 'Alarms & Reminders' Permission",
           "instruction": "Third-party clock apps get killed by Android Doze mode unless granted special exact alarm permissions.\n1. Go to Settings > Apps > [Your Clock App] > Battery > Set to 'Unrestricted'.\n2. Go to Settings > Apps > Special app access > 'Alarms & reminders' > Ensure permission is Allowed.\n3. Recommendation: Use the official Google Clock or Samsung Clock app, which is whitelisted at the OS kernel level.",
           "test": "Set an alarm for 3 minutes from now and lock phone.",
-          "expectedResult": "Alarm fires reliably on time."
+          "expectedResult": "Alarm fires reliably on time.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-alarm-volume-dnd-check",
           "title": "Verify Dedicated 'Alarm Volume' Slider & DND Bypass",
           "instruction": "Android has 4 distinct audio volume sliders: Media, Call, Ringtone, and Alarm. Muting ringtone does NOT mute alarms, but lowering Alarm volume will.\n1. Press Volume Up > Tap 3 dots (...) on volume slider.\n2. Ensure 'Alarm volume' is set to 80-100%.\n3. In Settings > Sound > Do Not Disturb > Alarms and other interruptions > Ensure 'Alarms' is toggled ON.",
           "test": "Test alarm sound preview in Clock app settings.",
-          "expectedResult": "Alarm sounds at full volume."
+          "expectedResult": "Alarm sounds at full volume.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -2901,7 +3896,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
         "App protected by Android FLAG_SECURE / DRM (Netflix, banking apps)",
         "Microphone permission muted"
       ],
-      "relatedGuide": null,
+      "relatedGuide": "/android-permissions.html",
+      "relatedGuideTitle": "Android Audio & Microphone Permissions",
       "safetyWarning": null,
       "steps": [
         {
@@ -2916,7 +3912,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Only silent when recording streaming apps or games (DRM block)",
               "next": "step-drm-flag-secure"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-screen-recorder-audio-source",
@@ -2934,7 +3936,13 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "title": "Understand Android DRM & FLAG_SECURE Audio Restrictions",
           "instruction": "Android operating system enforces hardware DRM (Widevine L1). Streaming services (Netflix, Prime, Disney+) and banking apps flag windows with WindowManager.LayoutParams.FLAG_SECURE. By Android design, the system mutters audio and blanks video to prevent piracy.",
           "test": "Test recording in an unprotected app (Chrome or Camera).",
-          "expectedResult": "Verified whether restriction is intentional DRM protection."
+          "expectedResult": "Verified whether restriction is intentional DRM protection.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     },
@@ -2966,21 +3974,39 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
               "text": "Using Samsung Keyboard / OEM default keyboard",
               "next": "step-samsung-keyboard-reset"
             }
-          ]
+          ],
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-gboard-cache-reset",
           "title": "Clear Gboard Cache and Uninstall Updates",
           "instruction": "1. Go to Settings > Apps > Gboard.\n2. Tap 'Force Stop'.\n3. Tap Storage & cache > Tap 'Clear Cache'.\n4. If flickering persists, tap 3 dots in upper right > 'Uninstall updates', then update fresh in Play Store.",
           "test": "Tap Google search bar.",
-          "expectedResult": "Keyboard opens reliably and stays docked on screen."
+          "expectedResult": "Keyboard opens reliably and stays docked on screen.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         },
         {
           "id": "step-samsung-keyboard-reset",
           "title": "Reset Samsung Keyboard Settings to Default",
           "instruction": "1. Go to Settings > General management > Samsung Keyboard settings.\\n2. Scroll to bottom and tap Reset to default settings.\\n3. Tap Reset keyboard settings (NOTE: This resets keyboard options to defaults and clears personal typing prediction dictionary; your personal files are unaffected).",
           "test": "Tap any text box to type.",
-          "expectedResult": "Keyboard appears with smooth input response."
+          "expectedResult": "Keyboard appears with smooth input response.",
+          "oemNotes": {
+            "samsung": "Samsung One UI: Go to Settings > Apps or Settings > Battery & device care for system settings.",
+            "pixel": "Google Pixel: Go to Settings > Apps or Settings > Battery for stock Android controls.",
+            "xiaomi": "Xiaomi HyperOS / MIUI: Go to Settings > Apps > Manage apps or Battery & performance.",
+            "oneplus": "OnePlus OxygenOS: Go to Settings > Apps or Settings > Battery & device."
+          }
         }
       ]
     }

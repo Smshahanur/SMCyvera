@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:secure_url" content="https://smcyvera.vercel.app/og-cover.png">
-<meta property="og:image:alt" content="SMCyvera Tech Guides & Free Online Tools Preview">
+<meta property="og:image:alt" content="SSD Storage Nearly Full: What to Delete Safely | SMCyvera">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SSD Storage Nearly Full: What to Delete | SMCyvera">
 <meta name="twitter:description" content="Free up critical SSD space safely without damaging Windows. Clean WinSxS updates, hibernation files, delivery optimization, and system shadow copies.">
@@ -45,7 +45,7 @@
     }
   },
   "datePublished": "2026-09-18",
-  "dateModified": "2026-10-26",
+  "dateModified": "2026-11-28",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://smcyvera.vercel.app/ssd-full.html"
@@ -101,7 +101,7 @@
 </head><body><a class="skip-link" href="#main-content">Skip to content</a><header><div class="container nav">
 <a class="logo" href="/" aria-label="SMCyvera by Shahanur Mollah home"><img src="/sm-logo.png" alt="SM" class="header-sm-logo" width="32" height="32" loading="eager" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></a>
 <button aria-controls="main-nav" aria-expanded="false" aria-label="Open menu" class="nav-toggle" type="button">☰</button>
-<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html" aria-current="page">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><div class="container article-wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides.html">Guides</a> / <a href="/guides.html?category=PC">PC</a> / <span>SSD Storage Nearly Full: What to Delete Safely</span></div><span class="tag">PC</span><h1>SSD Storage Nearly Full: What to Delete Safely</h1><div class="meta author-byline"><img src="/author-thumb.jpg" alt="Shahanur Mollah" class="byline-avatar" width="44" height="44" decoding="async"><div class="byline-info"><span>By <strong>Shahanur Mollah</strong></span> · <span>Published September 2026</span> · <span>Updated October 2026</span></div></div><div class="quick-answer"><strong>Quick answer</strong><span>When an SSD is nearly full, start by locating the largest folders and files. Clear safe temporary data, remove unused applications, and move or delete personal files you no longer need. Avoid deleting system files simply because they are large.</span></div>
+<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html" aria-current="page">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><div class="container article-wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides.html">Guides</a> / <a href="/guides.html?category=PC">PC</a> / <span>SSD Storage Nearly Full: What to Delete Safely</span></div><span class="tag">PC</span><h1>SSD Storage Nearly Full: What to Delete Safely</h1><div class="meta author-byline"><img src="/author-thumb.jpg" alt="Shahanur Mollah" class="byline-avatar" width="44" height="44" decoding="async"><div class="byline-info"><span>By <strong>Shahanur Mollah</strong></span> · <span>Published September 2026</span> · <span>Updated November 2026</span></div></div><div class="quick-answer"><strong>Quick answer</strong><span>When an SSD is nearly full, start by locating the largest folders and files. Clear safe temporary data, remove unused applications, and move or delete personal files you no longer need. Avoid deleting system files simply because they are large.</span></div>
 <div class="quick-answer quick-answer-callout"><strong>Interactive Tool</strong><span>Compare storage unit numbers before offloading archives with our <a href="/tools.html#data-converter">Data Unit Converter →</a> or read <a href="/ssd-vs-hdd.html">SSD vs HDD Explained →</a></span></div>
 <h2>Why an almost-full SSD slows down</h2>
 <p>Unlike spinning hard drives, consumer SSDs rely on free blocks for wear leveling, garbage collection, and high-speed SLC write caching. When your Windows system drive (<code>C:</code>) stays above 85–90% full, sustained write speeds can drop sharply, Windows Update lacks room to extract patches, and the page file struggles to grow during heavy multitasking—symptoms that look just like those covered in our <a href="/windows-slow.html">Windows Slow Diagnosis Guide</a>.</p>
@@ -120,10 +120,10 @@
 <tr><td><strong>Recycle Bin</strong> &amp; <code>Downloads</code> installers</td><td>Yes (verify first)</td><td>Scan for files you actually meant to keep before emptying; deleting an item inside Downloads does not move it out safely if you shift-delete</td></tr>
 <tr><td><strong>Cloud sync local copies</strong> (OneDrive / Dropbox)</td><td>Yes (with care)</td><td>Enable <em>Files On-Demand</em> or selective sync rather than manually deleting synced folders, which can delete files from the cloud too</td></tr>
 <tr><td><code>hiberfil.sys</code> (Hibernation file)</td><td>Only if you do not hibernate</td><td>Takes ~40% of RAM capacity (e.g., ~6.4 GB on a 16 GB PC). See trade-off warning below before disabling</td></tr>
-<tr><td><code>C:\Windows\WinSxS</code>, <code>System32</code>, <code>pagefile.sys</code></td><td><strong>Never delete manually</strong></td><td>Removing <code>WinSxS</code> files directly corrupts Windows Updates; use Disk Cleanup / DISM instead</td></tr>
+<tr><td><code>C:\Windows\WinSxS</code>, <code>System32</code>, <code>pagefile.sys</code></td><td><strong>Never delete manually</strong></td><td>Removing <code>WinSxS</code> files directly corrupts Windows Updates; use Storage Settings, Disk Cleanup, or run <code>DISM /Online /Cleanup-Image /StartComponentCleanup</code> in an Administrator terminal instead</td></tr>
 </tbody>
 </table>
-<div class="note"><strong>Hibernation command warning:</strong> Running <code>powercfg /h off</code> in an Administrator terminal removes <code>hiberfil.sys</code> and immediately frees several gigabytes, <strong>but</strong> it also disables Windows Hibernation and Fast Startup. On laptops that rely on Hibernate after long sleep periods, battery drain in a bag can increase if sleep loses power. Leave hibernation enabled on laptops unless you intentionally want sleep-only behavior.</div>
+<div class="note"><strong>Hibernation command warning:</strong> Running <code>powercfg /h off</code> in an Administrator terminal removes <code>hiberfil.sys</code> and immediately frees several gigabytes, <strong>but</strong> it also disables Windows Hibernation and Fast Startup. On laptops that rely on Hibernate after long sleep periods, battery drain in a bag can increase if sleep loses power. If you only want Fast Startup with a smaller file, <code>powercfg /h /type reduced</code> shrinks <code>hiberfil.sys</code> (~20% of RAM) while disabling full Hibernate—otherwise leave hibernation enabled on laptops unless you intentionally want sleep-only behavior.</div>
 <h2>Step 2: Offload bulk media without breaking apps</h2>
 <ul>
 <li><strong>Move user media, not installed programs:</strong> Right-click folders like <em>Videos</em>, <em>Pictures</em>, or <em>Documents</em>, open <strong>Properties &gt; Location</strong>, and point them to a secondary drive (e.g., <code>D:</code>) or external backup drive. Never drag folders inside <code>Program Files</code> manually to another drive, as registry paths and shortcuts will break.</li>

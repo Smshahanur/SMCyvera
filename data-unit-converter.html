@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Unit Converter: Decimal SI vs Binary IEC | SMCyvera</title><meta name="description" content="Convert accurately between decimal SI storage units (TB, GB, MB) and binary IEC units (TiB, GiB, MiB) with step-by-step transparency by Shahanur Mollah."><link rel="canonical" href="https://smcyvera.vercel.app/data-unit-converter.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SMCyvera">
+<meta property="og:title" content="Data Unit Converter: Decimal SI vs Binary IEC | SMCyvera">
+<meta property="og:description" content="Convert accurately between decimal SI storage units (TB, GB, MB) and binary IEC units (TiB, GiB, MiB) with step-by-step transparency by Shahanur Mollah.">
+<meta property="og:url" content="https://smcyvera.vercel.app/data-unit-converter.html">
+<meta property="og:image" content="https://smcyvera.vercel.app/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:secure_url" content="https://smcyvera.vercel.app/og-cover.png">
+<meta property="og:image:alt" content="Data Unit Converter Preview | SMCyvera">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Data Unit Converter: Decimal SI vs Binary IEC | SMCyvera">
+<meta name="twitter:description" content="Convert accurately between decimal SI storage units (TB, GB, MB) and binary IEC units (TiB, GiB, MiB) with step-by-step transparency by Shahanur Mollah.">
+<meta name="twitter:image" content="https://smcyvera.vercel.app/og-cover.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://smcyvera.vercel.app/data-unit-converter.html#app",
+      "url": "https://smcyvera.vercel.app/data-unit-converter.html",
+      "name": "Data Unit Converter",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "description": "Convert non-negative storage or file values accurately between decimal SI units (GB/TB) and binary IEC units (GiB/TiB).",
+      "author": {"@type": "Person", "name": "Shahanur Mollah", "url": "https://smcyvera.vercel.app/about.html"},
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smcyvera.vercel.app/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://smcyvera.vercel.app/tools.html"},
+        {"@type": "ListItem", "position": 3, "name": "Data Unit Converter", "item": "https://smcyvera.vercel.app/data-unit-converter.html"}
+      ]
+    }
+  ]
+}
+</script>
+<meta name="google-adsense-account" content="ca-pub-6725270907667054">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#056847">
+</head><body>
+<a class="skip-link" href="#main-content">Skip to content</a><header><div class="container nav">
+<a class="logo" href="/" aria-label="SMCyvera by Shahanur Mollah home"><img src="/sm-logo.png" alt="SM" class="header-sm-logo" width="32" height="32" loading="eager" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">☰</button>
+<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html" aria-current="page">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><section class="section"><div class="container">
+<nav aria-label="Breadcrumb" class="breadcrumbs"><a href="/">Home</a> / <a href="/tools.html">Tools</a> / <span aria-current="page">Data Unit Converter</span></nav>
+<div class="eyebrow">Digital Storage Utility · SMCyvera</div>
+<h1>Data Unit Converter</h1>
+<p class="section-intro">Convert non-negative storage or file values accurately between decimal SI units (TB/GB/MB = powers of 1,000, used by hard drive manufacturers) and binary IEC units (TiB/GiB/MiB = powers of 1,024, used by Windows and macOS file managers).</p>
+
+<div class="card tool-card" style="margin-top:2rem;">
+<div class="tool-subgrid">
+<label>Value (0 or greater)<input id="dv" type="number" inputmode="decimal" value="1" min="0" step="any"></label>
+<label>Input Unit<select id="du"><option value="b">Bytes (B)</option><option value="kb">KB (Decimal SI - 10³ = 1,000 B)</option><option value="mb">MB (Decimal SI - 10⁶)</option><option value="gb" selected>GB (Decimal SI - 10⁹)</option><option value="tb">TB (Decimal SI - 10¹²)</option><option value="pb">PB (Decimal SI - 10¹⁵)</option><option value="kib">KiB (Binary IEC - 2¹⁰ = 1,024 B)</option><option value="mib">MiB (Binary IEC - 2²⁰)</option><option value="gib">GiB (Binary IEC - 2³⁰)</option><option value="tib">TiB (Binary IEC - 2⁴⁰)</option><option value="pib">PiB (Binary IEC - 2⁵⁰)</option></select></label>
+</div>
+<div class="tool-actions-row" style="margin-top:1rem;">
+<button class="btn" type="button" onclick="dataConvert()">Convert Storage Unit</button>
+<button class="btn secondary btn-sm" type="button" onclick="resetDataConvert()">Reset</button>
+</div>
+<div id="dout" class="note" aria-live="polite" style="margin-top:1rem;">Enter a numeric value and select a unit above, then click Convert Storage Unit.</div>
+</div>
+
+<section class="content-section" style="margin-top:2.5rem;">
+<h2>Live Formula &amp; Conversion Standards</h2>
+<p>Storage capacity differences occur because drive manufacturers use Decimal SI powers of 1,000, while Windows and many system tools report Binary IEC powers of 1,024:</p>
+<ul>
+  <li><strong>Base Byte Formula:</strong> Exact Bytes = Input Value × Unit Factor</li>
+  <li><strong>Decimal SI Factors (Powers of 1,000):</strong> 1 KB = 1,000 B · 1 MB = 10⁶ B · 1 GB = 10⁹ B (1,000,000,000 B) · 1 TB = 10¹² B · 1 PB = 10¹⁵ B</li>
+  <li><strong>Binary IEC Factors (Powers of 1,024):</strong> 1 KiB = 1,024 B · 1 MiB = 2²⁰ B (1,048,576 B) · 1 GiB = 2³⁰ B (1,073,741,824 B) · 1 TiB = 2⁴⁰ B (1,099,511,627,776 B) · 1 PiB = 2⁵⁰ B</li>
+</ul>
+<div id="dataFormulaSteps" style="background:rgba(5,104,71,0.08); padding:1rem 1.25rem; border-radius:8px; border:1px solid rgba(5,104,71,0.2); margin-top:1rem;">
+  <p><em>Click "Convert Storage Unit" above to view the live byte breakdown and decimal SI vs. binary IEC table.</em></p>
+</div>
+</section>
+
+<section class="content-section" style="margin-top:2rem;">
+<h2>Bidirectional Worked Numerical Examples</h2>
+<div class="table-container">
+  <table>
+    <thead><tr><th>Direction &amp; Input</th><th>Exact Bytes</th><th>Decimal SI Output</th><th>Binary IEC Output</th></tr></thead>
+    <tbody>
+      <tr><td>Decimal → Binary: <strong>1 TB</strong></td><td>1,000,000,000,000 B</td><td>1,000 GB (1,000,000 MB)</td><td><strong>0.9095 TiB (931.32 GiB)</strong></td></tr>
+      <tr><td>Binary → Decimal: <strong>1 TiB</strong></td><td>1,099,511,627,776 B</td><td><strong>1.0995 TB (1,099.51 GB)</strong></td><td>1,024 GiB (1,048,576 MiB)</td></tr>
+      <tr><td>Binary → Decimal: <strong>500 GiB</strong></td><td>536,870,912,000 B</td><td><strong>536.8709 GB</strong></td><td>512,000 MiB (0.4883 TiB)</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+<section class="content-section" style="margin-top:2rem;">
+<h2>Assumptions &amp; Limitations</h2>
+<p>Calculations use exact IEEE/IEC byte ratios and convert between storage units (bytes, not bits; network speeds in Mbps divide by 8 for MB/s). Actual usable space on formatted drives is slightly lower due to filesystem metadata, partition tables, and recovery partitions.</p>
+</section>
+
+<section class="content-section" style="margin-top:2rem;">
+<h2>Related Guides &amp; Tools</h2>
+<div class="related">
+  <a href="/internet-speed-needed.html">Internet Speed &amp; Data Usage Guide →</a>
+  <a href="/tools.html">← Back to All Calculators</a>
+</div>
+</section>
+
+</div></section></main><footer><div class="container">
+<div class="footer-top"><div class="footer-author-box"><div><div class="footer-brand"><img src="/sm-logo.png" alt="SM" class="footer-sm-logo" width="32" height="32" loading="lazy" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></div><p class="footer-note">Practical, unbiased technology explainers and browser calculators created by Shahanur Mollah to help you understand tech problems before buying hardware or altering device settings.</p></div></div>
+<div><div class="footer-links"><a href="/about.html">About</a><a href="/guides.html">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></div></div>
+<div class="footer-bottom"><p>© 2026 SMCyvera by Shahanur Mollah. All rights reserved. Educational information; verify device-specific instructions and manufacturer specifications.</p></div>
+</div></footer><script src="/script.js" defer></script></body></html>

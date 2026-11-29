@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inverter Load Sizing Calculator | SMCyvera</title><meta name="description" content="Calculate continuous inverter rating and motor startup surge requirements with adjustable design margins by Shahanur Mollah."><link rel="canonical" href="https://smcyvera.vercel.app/inverter-sizing.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SMCyvera">
+<meta property="og:title" content="Inverter Load Sizing Calculator | SMCyvera">
+<meta property="og:description" content="Calculate continuous inverter rating and motor startup surge requirements with adjustable design margins by Shahanur Mollah.">
+<meta property="og:url" content="https://smcyvera.vercel.app/inverter-sizing.html">
+<meta property="og:image" content="https://smcyvera.vercel.app/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:secure_url" content="https://smcyvera.vercel.app/og-cover.png">
+<meta property="og:image:alt" content="Inverter Load Sizing Calculator Preview | SMCyvera">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inverter Load Sizing Calculator | SMCyvera">
+<meta name="twitter:description" content="Calculate continuous inverter rating and motor startup surge requirements with adjustable design margins by Shahanur Mollah.">
+<meta name="twitter:image" content="https://smcyvera.vercel.app/og-cover.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://smcyvera.vercel.app/inverter-sizing.html#app",
+      "url": "https://smcyvera.vercel.app/inverter-sizing.html",
+      "name": "Inverter Load Calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "description": "Add simultaneous appliance loads, design headroom, and peak motor surge to estimate required continuous inverter wattage rating.",
+      "author": {"@type": "Person", "name": "Shahanur Mollah", "url": "https://smcyvera.vercel.app/about.html"},
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smcyvera.vercel.app/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://smcyvera.vercel.app/tools.html"},
+        {"@type": "ListItem", "position": 3, "name": "Inverter Sizing Calculator", "item": "https://smcyvera.vercel.app/inverter-sizing.html"}
+      ]
+    }
+  ]
+}
+</script>
+<meta name="google-adsense-account" content="ca-pub-6725270907667054">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#056847">
+</head><body>
+<a class="skip-link" href="#main-content">Skip to content</a><header><div class="container nav">
+<a class="logo" href="/" aria-label="SMCyvera by Shahanur Mollah home"><img src="/sm-logo.png" alt="SM" class="header-sm-logo" width="32" height="32" loading="eager" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">☰</button>
+<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html" aria-current="page">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><section class="section"><div class="container">
+<nav aria-label="Breadcrumb" class="breadcrumbs"><a href="/">Home</a> / <a href="/tools.html">Tools</a> / <span aria-current="page">Inverter Sizing Calculator</span></nav>
+<div class="eyebrow">Power Systems Utility · SMCyvera</div>
+<h1>Inverter Load Sizing Calculator</h1>
+<p class="section-intro">Sum overlapping continuous appliance watts, add continuous headroom (typically 25%+), and optionally check startup surge for your largest motor, compressor, or water pump.</p>
+
+<div class="card tool-card" style="margin-top:2rem;">
+<div class="tool-inputs-grid" id="invLoadsGrid">
+<label>Load 1 (W)<input id="l1" class="inv-load-input" type="number" inputmode="decimal" value="150" min="0" step="any"></label>
+<label>Load 2 (W)<input id="l2" class="inv-load-input" type="number" inputmode="decimal" value="140" min="0" step="any"></label>
+<label>Load 3 (W)<input id="l3" class="inv-load-input" type="number" inputmode="decimal" value="110" min="0" step="any"></label>
+<label>Load 4 (W)<input id="l4" class="inv-load-input" type="number" inputmode="decimal" value="0" min="0" step="any"></label>
+</div>
+<div class="tool-subgrid" style="margin-top:4px">
+<label>Design margin (%)<input id="lm" type="number" inputmode="decimal" value="25" min="0" max="200" step="any"></label>
+<label>Largest Motor Surge Load (W, optional)<input id="lsurge" type="number" inputmode="decimal" value="150" min="0" step="any" placeholder="e.g. 150 W fridge"></label>
+<label>Motor Startup Multiplier (×)<input id="lmult" type="number" inputmode="decimal" value="4" min="1" max="8" step="0.5"></label>
+</div>
+<div class="tool-actions-row" style="margin-top:1rem;">
+<button class="btn" type="button" onclick="inv()">Calculate Inverter Size</button>
+<button class="btn secondary btn-sm" id="addInvLoadBtn" type="button">+ Add appliance</button>
+<button class="btn secondary btn-sm" type="button" onclick="resetInv()">Reset</button>
+</div>
+<div id="iout" class="note" aria-live="polite" style="margin-top:1rem;">Enter your simultaneous appliance loads and click Calculate Inverter Size.</div>
+</div>
+
+<section class="content-section" style="margin-top:2.5rem;">
+<h2>Live Formula &amp; Calculation Steps</h2>
+<p>Inverter sizing separates continuous running load, design headroom, and inductive motor startup surge so that startup multipliers are applied only to the motor load—never to resistive or electronic loads:</p>
+<ul>
+  <li><strong>Total Continuous Running Load (W):</strong> Sum of all simultaneous appliance loads (Load 1 + Load 2 + Load 3 + …)</li>
+  <li><strong>Suggested Continuous Rating (W):</strong> ceil[ Total Running Load × (1 + Design Margin % ÷ 100) ]</li>
+  <li><strong>Peak Startup Surge Requirement (W):</strong> (Total Running Load − Largest Motor Load) + (Largest Motor Load × Startup Multiplier)</li>
+</ul>
+<div id="invFormulaSteps" style="background:rgba(5,104,71,0.08); padding:1rem 1.25rem; border-radius:8px; border:1px solid rgba(5,104,71,0.2); margin-top:1rem;">
+  <p><em>Click "Calculate Inverter Size" above to view individual appliance loads, design margin, and motor surge steps.</em></p>
+</div>
+</section>
+
+<section class="content-section" style="margin-top:2rem;">
+<h2>Worked Numerical Example (150 W + 140 W + 110 W, +25% Margin, 150 W Motor × 4×)</h2>
+<div class="table-container">
+  <table>
+    <thead><tr><th>Step / Component</th><th>Individual Inputs &amp; Formula</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>1. Individual Simultaneous Loads</td><td>Load 1: 150 W (refrigerator compressor) + Load 2: 140 W (TV &amp; router) + Load 3: 110 W (lights &amp; fan) + Load 4: 0 W</td><td><strong>400 W Total Running Load</strong></td></tr>
+      <tr><td>2. Design Margin &amp; Continuous Rating</td><td>ceil[ 400 W × (1 + 25% ÷ 100) ] = 400 W + 100 W headroom</td><td><strong>500 W Continuous Inverter Rating</strong></td></tr>
+      <tr><td>3. Motor Startup Surge (Motor Only)</td><td>Other non-motor loads (400 − 150 = 250 W) + Motor startup (150 W × 4× = 600 W)</td><td><strong>850 W Peak Surge Requirement</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+<section class="content-section" style="margin-top:2rem;">
+<h2>Assumptions &amp; Safety Warnings</h2>
+<p><strong>Assumptions &amp; Limitations:</strong> Continuous rating covers simultaneous steady-state wattage plus headroom; inductive motors (compressors, water pumps) must also stay within the inverter's short-duration surge rating. The surge field models the single largest inductive motor starting while other loads run steadily—if multiple large motors can start at the exact same instant, combine their startup surges manually. Estimates are educational planning tools and do not replace professional electrical load audits, wire-gauge sizing, or manufacturer specifications.</p>
+<div class="note" style="margin-top:1rem;">
+  <strong>Electrical Safety Note:</strong> Never exceed inverter continuous or surge ratings, and always consult a qualified electrician before wiring high-current AC or DC inverter systems, breakers, and battery cabling.
+</div>
+</section>
+
+<section class="content-section" style="margin-top:2rem;">
+<h2>Related Guides &amp; Tools</h2>
+<div class="related">
+  <a href="/inverter-size.html">Sizing the Right Inverter Guide →</a>
+  <a href="/tools.html">← Back to All Calculators</a>
+</div>
+</section>
+
+</div></section></main><footer><div class="container">
+<div class="footer-top"><div class="footer-author-box"><div><div class="footer-brand"><img src="/sm-logo.png" alt="SM" class="footer-sm-logo" width="32" height="32" loading="lazy" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></div><p class="footer-note">Practical, unbiased technology explainers and browser calculators created by Shahanur Mollah to help you understand tech problems before buying hardware or altering device settings.</p></div></div>
+<div><div class="footer-links"><a href="/about.html">About</a><a href="/guides.html">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></div></div>
+<div class="footer-bottom"><p>© 2026 SMCyvera by Shahanur Mollah. All rights reserved. Educational information; verify device-specific instructions and manufacturer specifications.</p></div>
+</div></footer><script src="/script.js" defer></script></body></html>

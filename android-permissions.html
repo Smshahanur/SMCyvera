@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:secure_url" content="https://smcyvera.vercel.app/og-cover.png">
-<meta property="og:image:alt" content="SMCyvera Tech Guides & Free Online Tools Preview">
+<meta property="og:image:alt" content="Android App Permissions: What to Review and Why — SMCyvera Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Android App Permissions: What to Review | SMCyvera">
 <meta name="twitter:description" content="Audit Android app permissions effectively. Learn which background, location, microphone, and camera access rights to grant or revoke for privacy.">
@@ -45,7 +45,7 @@
     }
   },
   "datePublished": "2026-09-18",
-  "dateModified": "2026-10-26",
+  "dateModified": "2026-11-28",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://smcyvera.vercel.app/android-permissions.html"
@@ -101,7 +101,7 @@
 </head><body><a class="skip-link" href="#main-content">Skip to content</a><header><div class="container nav">
 <a class="logo" href="/" aria-label="SMCyvera by Shahanur Mollah home"><img src="/sm-logo.png" alt="SM" class="header-sm-logo" width="32" height="32" loading="eager" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></a>
 <button aria-controls="main-nav" aria-expanded="false" aria-label="Open menu" class="nav-toggle" type="button">☰</button>
-<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html" aria-current="page">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><div class="container article-wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides.html">Guides</a> / <a href="/guides.html?category=Android">Android</a> / <span>Android App Permissions: What to Review and Why</span></div><span class="tag">Android</span><h1>Android App Permissions: What to Review and Why</h1><div class="meta author-byline"><img src="/author-thumb.jpg" alt="Shahanur Mollah" class="byline-avatar" width="44" height="44" decoding="async"><div class="byline-info"><span>By <strong>Shahanur Mollah</strong></span> · <span>Published September 2026</span> · <span>Updated October 2026</span></div></div><div class="quick-answer"><strong>Quick answer</strong><span>Review permissions by asking whether each app actually needs access to the requested data or hardware. Camera, microphone, location, contacts, files, and notification-related access can often be changed without uninstalling the app.</span></div>
+<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html" aria-current="page">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><div class="container article-wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides.html">Guides</a> / <a href="/guides.html?category=Android">Android</a> / <span>Android App Permissions: What to Review and Why</span></div><span class="tag">Android</span><h1>Android App Permissions: What to Review and Why</h1><div class="meta author-byline"><img src="/author-thumb.jpg" alt="Shahanur Mollah" class="byline-avatar" width="44" height="44" decoding="async"><div class="byline-info"><span>By <strong>Shahanur Mollah</strong></span> · <span>Published September 2026</span> · <span>Updated November 2026</span></div></div><div class="quick-answer"><strong>Quick answer</strong><span>Review permissions by asking whether each app actually needs access to the requested data or hardware. Camera, microphone, location, contacts, files, and notification-related access can often be changed without uninstalling the app.</span></div>
 <div class="quick-answer quick-answer-callout"><strong>Interactive Diagnostic</strong><span>Seeing sudden pop-up ads or suspicious background behavior? Run our <a href="/android-troubleshooting.html?problem=excessive-app-permissions">Excessive App Permissions Diagnostic →</a> or <a href="/android-troubleshooting.html?problem=suspicious-pop-up-ads">Pop-Up Ads Triage →</a></span></div>
 <h2>Start With Android Privacy Dashboard &amp; Permission Manager</h2>
 <p>Instead of opening dozens of apps one by one, use Android's central permission view (Android 12 and newer): open <code>Settings &gt; Security &amp; privacy &gt; Privacy dashboard</code> (or <code>Settings &gt; Privacy &gt; Permission manager</code> on some Samsung/Xiaomi models) to see which apps accessed Location, Camera, or Microphone over the last 24 hours.</p>
@@ -118,6 +118,8 @@
     <tr><td><strong>Photos, Videos &amp; Files</strong></td><td>Reading stored screenshots, IDs, and documents</td><td>Where supported (Android 14+), pick <em>Allow limited access / Select photos</em> instead of full library access</td></tr>
     <tr><td><strong>Display over other apps</strong> (Special)</td><td>Drawing windows or buttons on top of other apps</td><td>Primary source of random full-screen pop-up ads; revoke from unfamiliar cleaner, PDF, or wallpaper apps</td></tr>
     <tr><td><strong>Install unknown apps</strong> (Special)</td><td>Sideloading APK packages outside Play Store</td><td>Leave <em>Not allowed</em> on browsers and messaging apps after finishing any intentional trusted install</td></tr>
+    <tr><td><strong>All files access</strong> (Special)</td><td>Broad read/write access across shared internal folders</td><td>Allow only for dedicated file managers, local backup tools, or document scanners—never casual games</td></tr>
+    <tr><td><strong>Alarms &amp; reminders</strong> (Special)</td><td>Scheduling exact wakeups when the screen is off</td><td>Keep allowed for trusted clock, calendar, medication, and reminder apps; disable for marketing apps</td></tr>
     <tr><td><strong>Accessibility / Notification access</strong> (Special)</td><td>Reading screen UI text, automating taps, or reading incoming OTPs</td><td>Grant only to genuine screen readers, password managers, or trusted wearables</td></tr>
   </tbody>
 </table>
@@ -131,6 +133,13 @@
 
 <div class="note"><strong>Warning before revoking Special Access:</strong> Do not revoke <em>Device admin apps</em>, <em>Accessibility</em>, or <em>VPN</em> profiles on an employer-managed work phone without checking your IT team, and test critical apps (such as banking verification or smartwatch sync) right after tightening permissions so you know which specific toggle they require.</div>
 
+<h2>Common mistakes to avoid</h2>
+<ul>
+  <li><strong>Granting "Display over other apps" or "Accessibility" to utility/cleaner apps:</strong> These privileges enable full-screen lockscreen pop-ups and background screen reading—only genuine accessibility tools or trusted widgets need them.</li>
+  <li><strong>Blocking background or exact-alarm permissions on clock/messaging apps:</strong> Denying <em>Alarms &amp; reminders</em> or setting messaging apps to Restricted battery often causes missed alarms and late alerts.</li>
+  <li><strong>Approving "Install unknown apps" permanently on browsers:</strong> If you sideload a trusted open-source APK, turn the browser toggle back off immediately afterward.</li>
+</ul>
+
 <h2>When to Seek Support</h2>
 <p>If an unfamiliar app cannot be uninstalled normally because <em>Device admin</em> is locked, or if browser redirects and adware persist even after removing suspect apps in Safe Mode, back up important personal data and perform a clean <a href="/android-backup-reset.html">factory reset</a>—or contact your device manufacturer if bloatware came pre-installed.</p>
 
@@ -140,7 +149,7 @@
 <div class="faq"><h3>Can revoking permissions break notifications?</h3><p>Denying the <em>Notifications</em> permission stops alerts for that app, and restricting battery/background usage can delay messages. Standard Camera, Microphone, or Contacts revocations do not stop push notifications unless the app requires them to open.</p></div>
 
 <h2>Related Guides &amp; Diagnostics</h2>
-<div class="related"><a href="/android-troubleshooting.html?problem=excessive-app-permissions">Excessive App Permissions Diagnostic →</a><a href="/android-troubleshooting.html?problem=suspicious-pop-up-ads">Suspicious Pop-Up Ads &amp; Malware Triage →</a><a href="/phone-battery-drain.html">Why Your Phone Battery Drains Quickly →</a><a href="/android-backup-reset.html">How to Back Up Android Before a Factory Reset →</a><a href="/browser-cache.html">What Browser Cache Does and When to Clear It →</a></div>
+<div class="related"><a href="/android-troubleshooting.html?problem=excessive-app-permissions">Excessive App Permissions Diagnostic →</a><a href="/android-troubleshooting.html?problem=suspicious-pop-up-ads">Suspicious Pop-Up Ads &amp; Malware Triage →</a><a href="/phone-battery-drain.html">Why Your Phone Battery Drains Quickly →</a><a href="/android-make-phone-faster.html">How to Make an Android Phone Faster →</a><a href="/android-backup-reset.html">How to Back Up Android Before a Factory Reset →</a><a href="/browser-cache.html">What Browser Cache Does and When to Clear It →</a></div>
 <div class="note"><strong>Have a correction?</strong> Technology changes and some instructions are model-specific. If you find an error or an outdated step, <a href="/contact.html">contact SMCyvera</a> with the article URL and the detail that needs review.</div></div></main><footer><div class="container">
 <div class="footer-top"><div class="footer-author-box"><div><div class="footer-brand"><img src="/sm-logo.png" alt="SM" class="footer-sm-logo" width="32" height="32" loading="lazy" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></div><p class="footer-note">Practical, unbiased technology explainers and browser calculators created by Shahanur Mollah to help you understand tech problems before buying hardware or altering device settings.</p></div></div>
 <div><div class="footer-links"><a href="/about.html">About</a><a href="/guides.html">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></div></div>

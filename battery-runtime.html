@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Battery Runtime Calculator | SMCyvera</title><meta name="description" content="Calculate estimated battery backup runtime from voltage, capacity, load, DoD, efficiency, and inverter idle draw with live step-by-step formula transparency by Shahanur Mollah."><link rel="canonical" href="https://smcyvera.vercel.app/battery-runtime.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SMCyvera">
+<meta property="og:title" content="Battery Runtime Calculator | SMCyvera">
+<meta property="og:description" content="Calculate estimated battery backup runtime from voltage, capacity, load, DoD, efficiency, and inverter idle draw with live step-by-step formula transparency by Shahanur Mollah.">
+<meta property="og:url" content="https://smcyvera.vercel.app/battery-runtime.html">
+<meta property="og:image" content="https://smcyvera.vercel.app/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:secure_url" content="https://smcyvera.vercel.app/og-cover.png">
+<meta property="og:image:alt" content="Battery Runtime Calculator Preview | SMCyvera">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Battery Runtime Calculator | SMCyvera">
+<meta name="twitter:description" content="Calculate estimated battery backup runtime from voltage, capacity, load, DoD, efficiency, and inverter idle draw with live step-by-step formula transparency by Shahanur Mollah.">
+<meta name="twitter:image" content="https://smcyvera.vercel.app/og-cover.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://smcyvera.vercel.app/battery-runtime.html#app",
+      "url": "https://smcyvera.vercel.app/battery-runtime.html",
+      "name": "Battery Runtime Calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "description": "Estimate theoretical battery backup runtime from voltage, capacity, load, and system efficiency.",
+      "author": {"@type": "Person", "name": "Shahanur Mollah", "url": "https://smcyvera.vercel.app/about.html"},
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smcyvera.vercel.app/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://smcyvera.vercel.app/tools.html"},
+        {"@type": "ListItem", "position": 3, "name": "Battery Runtime Calculator", "item": "https://smcyvera.vercel.app/battery-runtime.html"}
+      ]
+    }
+  ]
+}
+</script>
+<meta name="google-adsense-account" content="ca-pub-6725270907667054">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#056847">
+</head><body>
+<a class="skip-link" href="#main-content">Skip to content</a><header><div class="container nav">
+<a class="logo" href="/" aria-label="SMCyvera by Shahanur Mollah home"><img src="/sm-logo.png" alt="SM" class="header-sm-logo" width="32" height="32" loading="eager" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">☰</button>
+<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html" aria-current="page">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><section class="section"><div class="container">
+<nav aria-label="Breadcrumb" class="breadcrumbs"><a href="/">Home</a> / <a href="/tools.html">Tools</a> / <span aria-current="page">Battery Runtime Calculator</span></nav>
+<div class="eyebrow">Battery Engineering Utility · SMCyvera</div>
+<h1>Battery Runtime Calculator</h1>
+<p class="section-intro">Estimate approximate backup runtime from nominal battery energy (Voltage × Capacity), usable Depth of Discharge (DoD), conversion efficiency, and optional inverter standby idle draw.</p>
+
+<div class="card tool-card" style="margin-top:2rem;">
+<div class="tool-subgrid">
+<label>Voltage (V — e.g. 12, 24, 48)<input id="v" type="number" inputmode="decimal" value="12" min="0" step="any"></label>
+<label>Capacity (Ah)<input id="ah" type="number" inputmode="decimal" value="100" min="0" step="any"></label>
+<label>Continuous Load (W)<input id="w" type="number" inputmode="decimal" value="200" min="0" step="any"></label>
+<label>Usable DoD (%)<input id="dod" type="number" inputmode="decimal" value="80" min="1" max="100" step="any"></label>
+<label>System Efficiency (%)<input id="eff" type="number" inputmode="decimal" value="90" min="1" max="100" step="any"></label>
+<label>Inverter Idle Draw (W, optional)<input id="idle" type="number" inputmode="decimal" value="0" min="0" step="any" placeholder="0"></label>
+</div>
+<div class="tool-actions-row" style="margin-top:1rem;">
+<button class="btn" type="button" onclick="calc()">Calculate Runtime</button>
+<button class="btn secondary btn-sm" type="button" onclick="resetBattery()">Reset</button>
+</div>
+<div id="out" class="note" aria-live="polite" style="margin-top:1rem;">Enter your battery and load values above and click Calculate Runtime.</div>
+</div>
+
+<section class="content-section" style="margin-top:2.5rem;">
+<h2>Live Formula &amp; Calculation Steps</h2>
+<p>The calculation uses standard electrical energy conservation equations, explicitly separating delivered appliance power from battery-side power draw:</p>
+<div id="batteryFormulaSteps" style="background:rgba(5,104,71,0.08); padding:1rem 1.25rem; border-radius:8px; border:1px solid rgba(5,104,71,0.2); margin-top:1rem;">
+  <p><em>Click "Calculate Runtime" above to load the live step-by-step calculation breakdown for your current inputs.</em></p>
+</div>
+</section>
+
+<section class="content-section" style="margin-top:2rem;">
+<h2>Worked Numerical Example (12 V, 100 Ah, 200 W, 80% DoD, 90% Eff)</h2>
+<div class="table-container">
+  <table>
+    <thead><tr><th>Step / Parameter</th><th>Formula / Calculation</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>1. Nominal Pack Energy</td><td>Voltage (12 V) x Capacity (100 Ah)</td><td><strong>1,200 Wh</strong></td></tr>
+      <tr><td>2. Usable Battery Energy</td><td>Nominal Energy (1,200 Wh) x Usable DoD (80%)</td><td><strong>960 Wh</strong></td></tr>
+      <tr><td>3. Battery-Side Power Draw</td><td>Delivered Load (200 W) ÷ Efficiency (90%)</td><td><strong>222.22 W</strong> (Battery draw is higher than delivered appliance power due to 10% conversion losses)</td></tr>
+      <tr><td>4. Total DC Current Draw</td><td>Total DC Power (222.22 W) ÷ Voltage (12 V)</td><td><strong>18.52 A</strong></td></tr>
+      <tr><td>5. Estimated Backup Runtime</td><td>Usable Energy (960 Wh) ÷ Total DC Power (222.22 W)</td><td><strong>4.32 Hours (~4h 19m)</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+<section class="content-section" style="margin-top:2rem;">
+<h2>Assumptions, Limitations &amp; Safety Warnings</h2>
+<p><strong>Theoretical vs. Practical Estimates:</strong> This tool calculates theoretical energy balance under steady loads. Real-world runtime is reduced by Peukert's law (higher discharge currents reduce effective capacity), sub-freezing cell temperatures, and inverter standby power draw.</p>
+<div class="note" style="margin-top:1rem;">
+  <strong>Electrical &amp; Battery Safety:</strong> Never short-circuit battery terminals, exceed manufacturer charge/discharge current limits, or puncture lithium cells. Consult a licensed electrician before assembling high-capacity DC solar or inverter systems.
+</div>
+</section>
+
+<section class="content-section" style="margin-top:2rem;">
+<h2>Related Guides &amp; Tools</h2>
+<div class="related">
+  <a href="/solar-battery-backup.html">Solar Battery Backup Time Guide →</a>
+  <a href="/battery-ah-wh.html">Battery Ah vs Wh Explained →</a>
+  <a href="/tools.html">← Back to All Calculators</a>
+</div>
+</section>
+
+</div></section></main><footer><div class="container">
+<div class="footer-top"><div class="footer-author-box"><div><div class="footer-brand"><img src="/sm-logo.png" alt="SM" class="footer-sm-logo" width="32" height="32" loading="lazy" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></div><p class="footer-note">Practical, unbiased technology explainers and browser calculators created by Shahanur Mollah to help you understand tech problems before buying hardware or altering device settings.</p></div></div>
+<div><div class="footer-links"><a href="/about.html">About</a><a href="/guides.html">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></div></div>
+<div class="footer-bottom"><p>© 2026 SMCyvera by Shahanur Mollah. All rights reserved. Educational information; verify device-specific instructions and manufacturer specifications.</p></div>
+</div></footer><script src="/script.js" defer></script></body></html>

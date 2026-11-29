@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:secure_url" content="https://smcyvera.vercel.app/og-cover.png">
-<meta property="og:image:alt" content="SMCyvera Tech Guides & Free Online Tools Preview">
+<meta property="og:image:alt" content="How to Improve Wi-Fi Coverage at Home | SMCyvera">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to Improve Wi-Fi Coverage at Home | SMCyvera">
 <meta name="twitter:description" content="Eliminate Wi-Fi dead zones at home. Discover ideal router placement, antenna angles, 5 GHz vs 2.4 GHz propagation, and mesh network alternatives.">
@@ -45,7 +45,7 @@
     }
   },
   "datePublished": "2026-09-18",
-  "dateModified": "2026-10-26",
+  "dateModified": "2026-11-28",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://smcyvera.vercel.app/wifi-coverage.html"
@@ -101,7 +101,7 @@
 </head><body><a class="skip-link" href="#main-content">Skip to content</a><header><div class="container nav">
 <a class="logo" href="/" aria-label="SMCyvera by Shahanur Mollah home"><img src="/sm-logo.png" alt="SM" class="header-sm-logo" width="32" height="32" loading="eager" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></a>
 <button aria-controls="main-nav" aria-expanded="false" aria-label="Open menu" class="nav-toggle" type="button">☰</button>
-<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html" aria-current="page">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><div class="container article-wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides.html">Guides</a> / <a href="/guides.html?category=Internet">Internet</a> / <span>How to Improve Wi-Fi Coverage at Home</span></div><span class="tag">Internet</span><h1>How to Improve Wi-Fi Coverage at Home</h1><div class="meta author-byline"><img src="/author-thumb.jpg" alt="Shahanur Mollah" class="byline-avatar" width="44" height="44" decoding="async"><div class="byline-info"><span>By <strong>Shahanur Mollah</strong></span> · <span>Published September 2026</span> · <span>Updated October 2026</span></div></div><div class="quick-answer"><strong>Quick answer</strong><span>Improve coverage by starting with router placement, then choosing the appropriate Wi-Fi band and measuring the weak areas. If one router cannot cover the home reliably, a correctly positioned wired access point or mesh system may be more effective than simply increasing transmit power.</span></div>
+<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html" aria-current="page">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><div class="container article-wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides.html">Guides</a> / <a href="/guides.html?category=Internet">Internet</a> / <span>How to Improve Wi-Fi Coverage at Home</span></div><span class="tag">Internet</span><h1>How to Improve Wi-Fi Coverage at Home</h1><div class="meta author-byline"><img src="/author-thumb.jpg" alt="Shahanur Mollah" class="byline-avatar" width="44" height="44" decoding="async"><div class="byline-info"><span>By <strong>Shahanur Mollah</strong></span> · <span>Published September 2026</span> · <span>Updated November 2026</span></div></div><div class="quick-answer"><strong>Quick answer</strong><span>Improve coverage by starting with router placement, then choosing the appropriate Wi-Fi band and measuring the weak areas. If one router cannot cover the home reliably, a correctly positioned wired access point or mesh system may be more effective than simply increasing transmit power.</span></div>
 <div class="quick-answer quick-answer-callout"><strong>Related Guide</strong><span>Strong signal bars in the same room but still crawling? Rule out interference and ISP bottlenecks in our <a href="/wifi-slow.html">Slow Wi-Fi Troubleshooting Guide →</a></span></div>
 <h2>Why Wi-Fi fades unevenly across rooms</h2>
 <p>Wireless signals weaken with both distance and the building materials between your router and your devices. Two rooms equidistant from a hallway can experience completely different Wi-Fi reliability if one signal travels diagonally through plaster walls, a tiled bathroom, or kitchen appliances. Measuring actual signal strength in <code>dBm</code> (closer to <code>0</code> is stronger—for example, <code>-55 dBm</code> is strong while <code>-80 dBm</code> is near disconnection) gives a far clearer map than tiny taskbar icons.</p>
@@ -118,7 +118,13 @@
 <ol>
 <li><strong>Move the router centrally and up off the floor:</strong> Many ISP installers leave the router wherever coax or fiber enters an exterior corner of the house, wasting half of its circular coverage outside in the yard. Moving the router even 3–5 meters toward the middle of the home via a longer Ethernet cable (or relocating the modem along existing coax) often eliminates outer dead zones without buying hardware.</li>
 <li><strong>Orient external antennas thoughtfully:</strong> Standard dipole antennas radiate sideways like a flattened donut perpendicular to the antenna shaft. Keep antennas vertical on a single-story home; on a two-story home, angling one slightly (around 45°) can help cover upper/lower floors, though wired access points per floor perform much better.</li>
-<li><strong>Watch signal cutoffs:</strong> Aim for roughly <code>-67 dBm</code> or stronger in rooms where you take video calls. Once a room drops below <code>-75 dBm</code>, devices drop to slow rates or bounce repeatedly between bands.</li>
+<li><strong>Measure actual signal in dBm (not just bars):</strong> Aim for roughly <code>-67 dBm</code> or stronger in rooms where you take video calls; below <code>-75 dBm</code>, devices drop to slow rates or bounce repeatedly between bands.
+<ul>
+<li><strong>macOS:</strong> Hold <kbd>Option</kbd> and click the Wi-Fi menu bar icon to read live <strong>RSSI (dBm)</strong> and Tx Rate.</li>
+<li><strong>Android:</strong> Open <strong>Settings &gt; Network &amp; internet &gt; Internet</strong> and tap the gear next to your network (many phones display live <strong>Signal strength</strong> or frequency/link speed directly), or inspect exact dBm with an open-source Wi-Fi analyzer app.</li>
+<li><strong>Windows:</strong> Run <code>netsh wlan show interfaces</code> in Command Prompt for <strong>Signal (%)</strong> (roughly <code>80%+</code> ≈ good, <code>50%</code> ≈ weak <code>-75 dBm</code>), or check exact client RSSI inside your router/mesh app.</li>
+</ul>
+</li>
 </ol>
 <h2>Step 2: Choose the right expansion hardware (AP vs. Mesh vs. Repeater)</h2>
 <table>

@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:secure_url" content="https://smcyvera.vercel.app/og-cover.png">
-<meta property="og:image:alt" content="SMCyvera Tech Guides & Free Online Tools Preview">
+<meta property="og:image:alt" content="How to Check Laptop Battery Health | SMCyvera">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to Check Laptop Battery Health | SMCyvera">
 <meta name="twitter:description" content="Check laptop battery wear on Windows and macOS. Generate official battery health reports, inspect cycle counts, and recognize cell degradation.">
@@ -45,7 +45,7 @@
     }
   },
   "datePublished": "2026-09-18",
-  "dateModified": "2026-10-26",
+  "dateModified": "2026-11-28",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://smcyvera.vercel.app/laptop-battery-health.html"
@@ -101,7 +101,7 @@
 </head><body><a class="skip-link" href="#main-content">Skip to content</a><header><div class="container nav">
 <a class="logo" href="/" aria-label="SMCyvera by Shahanur Mollah home"><img src="/sm-logo.png" alt="SM" class="header-sm-logo" width="32" height="32" loading="eager" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></a>
 <button aria-controls="main-nav" aria-expanded="false" aria-label="Open menu" class="nav-toggle" type="button">☰</button>
-<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html" aria-current="page">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><div class="container article-wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides.html">Guides</a> / <a href="/guides.html?category=PC">PC</a> / <span>How to Check Laptop Battery Health</span></div><span class="tag">PC</span><h1>How to Check Laptop Battery Health</h1><div class="meta author-byline"><img src="/author-thumb.jpg" alt="Shahanur Mollah" class="byline-avatar" width="44" height="44" decoding="async"><div class="byline-info"><span>By <strong>Shahanur Mollah</strong></span> · <span>Published September 2026</span> · <span>Updated October 2026</span></div></div><div class="quick-answer"><strong>Quick answer</strong><span>Check laptop battery health using the operating system's built-in report when available, then compare the full-charge capacity with the original design capacity. Treat the result as a condition indicator rather than an exact prediction of remaining life.</span></div>
+<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html" aria-current="page">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><div class="container article-wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides.html">Guides</a> / <a href="/guides.html?category=PC">PC</a> / <span>How to Check Laptop Battery Health</span></div><span class="tag">PC</span><h1>How to Check Laptop Battery Health</h1><div class="meta author-byline"><img src="/author-thumb.jpg" alt="Shahanur Mollah" class="byline-avatar" width="44" height="44" decoding="async"><div class="byline-info"><span>By <strong>Shahanur Mollah</strong></span> · <span>Published September 2026</span> · <span>Updated November 2026</span></div></div><div class="quick-answer"><strong>Quick answer</strong><span>Check laptop battery health using the operating system's built-in report when available, then compare the full-charge capacity with the original design capacity. Treat the result as a condition indicator rather than an exact prediction of remaining life.</span></div>
 <div class="quick-answer quick-answer-callout"><strong>Interactive Tool</strong><span>Estimate remaining hours from your laptop battery's Wh rating and real watt draw in our <a href="/tools.html#battery-runtime">Battery Runtime Calculator →</a></span></div>
 <h2>Step 1: Generate an official Windows Battery Report</h2>
 <p>Windows includes a built-in diagnostic command that exports your battery's factory capacity, current measurable capacity, cycle count, and recent usage history as an HTML report.</p>
@@ -126,7 +126,7 @@ Alternatively, running <code>powercfg /batteryreport</code> without <code>/outpu
 <h2>Worked example: calculating real wear percentage</h2>
 <p>Suppose your Windows battery report shows <strong>Design Capacity: 60,000 mWh</strong> (60 Wh) and <strong>Full Charge Capacity: 46,800 mWh</strong> (46.8 Wh):</p>
 <pre><code>Battery Health (%) = (46,800 / 60,000) × 100 = 78.0% remaining capacity</code></pre>
-<p>That 22% wear means even at a 100% OS battery icon, the battery physically holds 46.8 Wh instead of 60 Wh. On a 15 W average laptop load, expected runtime drops from roughly 4 hours when new to around 3 hours 7 minutes—before accounting for higher brightness or CPU spikes.</p>
+<p>That 22% wear means even at a 100% OS battery icon, the battery physically holds 46.8 Wh instead of 60 Wh (<code>1,000 mWh = 1 Wh</code>; see <a href="/battery-ah-wh.html">Ah vs Wh Explained</a>). On a 15 W average laptop load, expected runtime drops from roughly 4 hours when new to around 3 hours 7 minutes—before accounting for higher brightness or CPU spikes.</p>
 <table>
 <thead><tr><th>Health % (Full ÷ Design)</th><th>Typical condition</th><th>Recommended action</th></tr></thead>
 <tbody>
@@ -152,7 +152,7 @@ Alternatively, running <code>powercfg /batteryreport</code> without <code>/outpu
 <div class="faq"><h3>Why did my Full Charge Capacity jump slightly higher after a week?</h3><p>Battery capacity figures are fuel-gauge estimates calculated from voltage and coulomb counting. Small ±2–5% shifts between charge cycles are normal estimation recalibration, not new cell growth.</p></div>
 <div class="faq"><h3>Does keeping a laptop plugged in ruin the battery?</h3><p>Holding 100% charge continuously at warm temperatures accelerates wear over months, though modern laptops stop charging once full. Enabling an 80% desk/conservation limit in your laptop's OEM utility eliminates most plugged-in aging.</p></div>
 <div class="faq"><h3>When should I have a technician replace the battery?</h3><p>Seek replacement when capacity falls below roughly 70%, when the laptop shuts off abruptly at 15–30% remaining, or immediately at the first sign of casing/trackpad swelling.</p></div>
-<h2>Related guides</h2><div class="related"><a href="/windows-slow.html">Windows PC Running Slow: Step-by-Step Diagnosis →</a><a href="/usb-c-charging.html">USB-C Charging Explained: Power, Cables and Chargers →</a><a href="/choose-ram.html">How to Choose RAM for a Laptop or Desktop →</a><a href="/ssd-full.html">SSD Storage Nearly Full: What to Delete Safely →</a><a href="/windows-bluetooth.html">How to Fix Common Bluetooth Problems on Windows →</a></div>
+<h2>Related guides</h2><div class="related"><a href="/windows-slow.html">Windows PC Running Slow: Step-by-Step Diagnosis →</a><a href="/usb-c-charging.html">USB-C Charging Explained: Power, Cables and Chargers →</a><a href="/battery-ah-wh.html">Battery Ah vs Wh Explained →</a><a href="/choose-ram.html">How to Choose RAM for a Laptop or Desktop →</a><a href="/ssd-full.html">SSD Storage Nearly Full: What to Delete Safely →</a><a href="/windows-bluetooth.html">How to Fix Common Bluetooth Problems on Windows →</a></div>
 <div class="note"><strong>Have a correction?</strong> Technology changes and some instructions are model-specific. If you find an error or an outdated step, <a href="/contact.html">contact SMCyvera</a> with the article URL and the detail that needs review.</div></div></main><footer><div class="container">
 <div class="footer-top"><div class="footer-author-box"><div><div class="footer-brand"><img src="/sm-logo.png" alt="SM" class="footer-sm-logo" width="32" height="32" loading="lazy" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></div><p class="footer-note">Practical, unbiased technology explainers and browser calculators created by Shahanur Mollah to help you understand tech problems before buying hardware or altering device settings.</p></div></div>
 <div><div class="footer-links"><a href="/about.html">About</a><a href="/guides.html">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></div></div>

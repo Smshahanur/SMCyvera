@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar Generation Estimator | SMCyvera</title><meta name="description" content="Estimate daily and monthly solar energy generation from array wattage, peak-sun hours, and system derating efficiency by Shahanur Mollah."><link rel="canonical" href="https://smcyvera.vercel.app/solar-generation.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SMCyvera">
+<meta property="og:title" content="Solar Generation Estimator | SMCyvera">
+<meta property="og:description" content="Estimate daily and monthly solar energy generation from array wattage, peak-sun hours, and system derating efficiency by Shahanur Mollah.">
+<meta property="og:url" content="https://smcyvera.vercel.app/solar-generation.html">
+<meta property="og:image" content="https://smcyvera.vercel.app/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:secure_url" content="https://smcyvera.vercel.app/og-cover.png">
+<meta property="og:image:alt" content="Solar Generation Estimator Preview | SMCyvera">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Solar Generation Estimator | SMCyvera">
+<meta name="twitter:description" content="Estimate daily and monthly solar energy generation from array wattage, peak-sun hours, and system derating efficiency by Shahanur Mollah.">
+<meta name="twitter:image" content="https://smcyvera.vercel.app/og-cover.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://smcyvera.vercel.app/solar-generation.html#app",
+      "url": "https://smcyvera.vercel.app/solar-generation.html",
+      "name": "Solar Panel Energy Estimator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "description": "Estimate daily solar yield using rated STC panel watts, regional peak-sun hours, and system derating factors.",
+      "author": {"@type": "Person", "name": "Shahanur Mollah", "url": "https://smcyvera.vercel.app/about.html"},
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smcyvera.vercel.app/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://smcyvera.vercel.app/tools.html"},
+        {"@type": "ListItem", "position": 3, "name": "Solar Generation Estimator", "item": "https://smcyvera.vercel.app/solar-generation.html"}
+      ]
+    }
+  ]
+}
+</script>
+<meta name="google-adsense-account" content="ca-pub-6725270907667054">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#056847">
+</head><body>
+<a class="skip-link" href="#main-content">Skip to content</a><header><div class="container nav">
+<a class="logo" href="/" aria-label="SMCyvera by Shahanur Mollah home"><img src="/sm-logo.png" alt="SM" class="header-sm-logo" width="32" height="32" loading="eager" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">☰</button>
+<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html" aria-current="page">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><section class="section"><div class="container">
+<nav aria-label="Breadcrumb" class="breadcrumbs"><a href="/">Home</a> / <a href="/tools.html">Tools</a> / <span aria-current="page">Solar Generation Estimator</span></nav>
+<div class="eyebrow">Solar Engineering Utility · SMCyvera</div>
+<h1>Solar Generation Estimator</h1>
+<p class="section-intro">Estimate daily solar yield using rated STC panel watts, regional Peak Sun Hours (typically 3–6 h/day, not total daylight hours), and a real-world derating factor (~75–82% for cell heat, dust, wiring, and controller losses).</p>
+
+<div class="card tool-card" style="margin-top:2rem;">
+<div class="tool-subgrid">
+<label>Array STC Peak Power Rating (W)<input id="spw" type="number" inputmode="decimal" value="400" min="0" step="any"></label>
+<label>Peak-Sun Hours per Day (max 24)<input id="sph" type="number" inputmode="decimal" value="4.5" min="0" max="24" step="any"></label>
+<label>System Derating Factor (%)<input id="spe" type="number" inputmode="decimal" value="78" min="1" max="100" step="any"></label>
+</div>
+<div class="tool-actions-row" style="margin-top:1rem;">
+<button class="btn" type="button" onclick="solar()">Calculate Solar Yield</button>
+<button class="btn secondary btn-sm" type="button" onclick="resetSolar()">Reset</button>
+</div>
+<div id="sout" class="note" aria-live="polite" style="margin-top:1rem;">Enter panel wattage, peak-sun hours, and derating efficiency above, then click Calculate Solar Yield.</div>
+</div>
+
+<section class="content-section" style="margin-top:2.5rem;">
+<h2>Live Formula &amp; Calculation Steps</h2>
+<p>This estimator explicitly separates <strong>instantaneous power (W / kW)</strong> from <strong>cumulative energy generated over time (Wh / kWh)</strong>:</p>
+<ul>
+  <li><strong>Estimated Real-World Peak Power (W / kW):</strong> Rated STC Panel Power (W) × (Derating Factor % ÷ 100). <em>(Example: 400 W STC rating represents laboratory peak power, not daily energy.)</em></li>
+  <li><strong>Estimated Daily Energy (Wh/day):</strong> Real-World Peak Power (W) × Peak-Sun Hours (h/day)</li>
+  <li><strong>Estimated Daily Energy (kWh/day):</strong> Daily Energy (Wh/day) ÷ 1,000</li>
+  <li><strong>Estimated Monthly Energy (kWh/month):</strong> Daily Energy (kWh/day) × 30 days</li>
+</ul>
+<div id="solarFormulaSteps" style="background:rgba(5,104,71,0.08); padding:1rem 1.25rem; border-radius:8px; border:1px solid rgba(5,104,71,0.2); margin-top:1rem;">
+  <p><em>Click "Calculate Solar Yield" above to view the live breakdown separating peak power (W) from energy generation (kWh).</em></p>
+</div>
+</section>
+
+<section class="content-section" style="margin-top:2rem;">
+<h2>Worked Numerical Example (400 W STC Panel, 4.5 h/day, 78% Derating)</h2>
+<div class="table-container">
+  <table>
+    <thead><tr><th>Metric &amp; Unit Type</th><th>Formula / Calculation</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Rated STC Peak Power (Power, W)</td><td>Nameplate laboratory rating (1,000 W/m², 25°C)</td><td><strong>400 W (0.40 kW) STC Peak Power</strong> — not daily energy</td></tr>
+      <tr><td>Est. Real-World Peak Power (Power, W)</td><td>400 W × (78% ÷ 100)</td><td><strong>312 W (0.312 kW)</strong> after heat/wiring losses</td></tr>
+      <tr><td>Est. Daily Energy (Energy, Wh/kWh)</td><td>312 W × 4.5 Peak-Sun Hours</td><td><strong>1,404 Wh/day = 1.40 kWh/day</strong></td></tr>
+      <tr><td>Est. Monthly Energy (Energy, kWh)</td><td>1.404 kWh/day × 30 days</td><td><strong>42.1 kWh/month</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+<section class="content-section" style="margin-top:2rem;">
+<h2>Assumptions &amp; Safety Warnings</h2>
+<p><strong>Planning Estimate Disclaimer:</strong> This calculator provides planning estimates, not guaranteed production. Actual solar generation varies with seasonal sun angles, cloud cover, roof tilt, shading, and ambient cell temperature. Peak-Sun Hours (PSH) measure equivalent hours of 1,000 W/m² irradiance—not total daylight hours.</p>
+<div class="note" style="margin-top:1rem;">
+  <strong>Electrical &amp; Solar Safety:</strong> Photovoltaic panels generate live DC voltage whenever exposed to light. Always cover panels or disconnect DC isolators and charge controllers before servicing solar wiring.
+</div>
+</section>
+
+<section class="content-section" style="margin-top:2rem;">
+<h2>Related Guides &amp; Tools</h2>
+<div class="related">
+  <a href="/solar-wattage.html">Calculating Solar Panel Wattage Guide →</a>
+  <a href="/mppt-vs-pwm.html">MPPT vs PWM Charge Controllers →</a>
+  <a href="/tools.html">← Back to All Calculators</a>
+</div>
+</section>
+
+</div></section></main><footer><div class="container">
+<div class="footer-top"><div class="footer-author-box"><div><div class="footer-brand"><img src="/sm-logo.png" alt="SM" class="footer-sm-logo" width="32" height="32" loading="lazy" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></div><p class="footer-note">Practical, unbiased technology explainers and browser calculators created by Shahanur Mollah to help you understand tech problems before buying hardware or altering device settings.</p></div></div>
+<div><div class="footer-links"><a href="/about.html">About</a><a href="/guides.html">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></div></div>
+<div class="footer-bottom"><p>© 2026 SMCyvera by Shahanur Mollah. All rights reserved. Educational information; verify device-specific instructions and manufacturer specifications.</p></div>
+</div></footer><script src="/script.js" defer></script></body></html>

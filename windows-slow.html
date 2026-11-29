@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:secure_url" content="https://smcyvera.vercel.app/og-cover.png">
-<meta property="og:image:alt" content="SMCyvera Tech Guides & Free Online Tools Preview">
+<meta property="og:image:alt" content="Windows PC Running Slow: Step-by-Step Diagnosis | SMCyvera">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Windows PC Running Slow: Step-by-Step Fix | SMCyvera">
 <meta name="twitter:description" content="Systematically fix a slow Windows PC: identify Task Manager CPU/disk spikes, trim startup bloatware, inspect thermal throttling, and verify drive health.">
@@ -45,7 +45,7 @@
     }
   },
   "datePublished": "2026-09-18",
-  "dateModified": "2026-10-26",
+  "dateModified": "2026-11-28",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://smcyvera.vercel.app/windows-slow.html"
@@ -101,7 +101,7 @@
 </head><body><a class="skip-link" href="#main-content">Skip to content</a><header><div class="container nav">
 <a class="logo" href="/" aria-label="SMCyvera by Shahanur Mollah home"><img src="/sm-logo.png" alt="SM" class="header-sm-logo" width="32" height="32" loading="eager" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></a>
 <button aria-controls="main-nav" aria-expanded="false" aria-label="Open menu" class="nav-toggle" type="button">☰</button>
-<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html" aria-current="page">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><div class="container article-wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides.html">Guides</a> / <a href="/guides.html?category=PC">PC</a> / <span>Windows PC Running Slow: Step-by-Step Diagnosis</span></div><span class="tag">PC</span><h1>Windows PC Running Slow: Step-by-Step Diagnosis</h1><div class="meta author-byline"><img src="/author-thumb.jpg" alt="Shahanur Mollah" class="byline-avatar" width="44" height="44" decoding="async"><div class="byline-info"><span>By <strong>Shahanur Mollah</strong></span> · <span>Published September 2026</span> · <span>Updated October 2026</span></div></div><div class="quick-answer"><strong>Quick answer</strong><span>Diagnose a slow Windows PC by checking CPU, memory, disk activity, startup programs, free storage, updates, and heat. The goal is to identify which resource is saturated rather than applying a long list of unrelated tweaks.</span></div>
+<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html" aria-current="page">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><div class="container article-wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides.html">Guides</a> / <a href="/guides.html?category=PC">PC</a> / <span>Windows PC Running Slow: Step-by-Step Diagnosis</span></div><span class="tag">PC</span><h1>Windows PC Running Slow: Step-by-Step Diagnosis</h1><div class="meta author-byline"><img src="/author-thumb.jpg" alt="Shahanur Mollah" class="byline-avatar" width="44" height="44" decoding="async"><div class="byline-info"><span>By <strong>Shahanur Mollah</strong></span> · <span>Published September 2026</span> · <span>Updated November 2026</span></div></div><div class="quick-answer"><strong>Quick answer</strong><span>Diagnose a slow Windows PC by checking CPU, memory, disk activity, startup programs, free storage, updates, and heat. The goal is to identify which resource is saturated rather than applying a long list of unrelated tweaks.</span></div>
 <div class="quick-answer quick-answer-callout"><strong>Related Guide</strong><span>If Task Manager shows Disk at 100% because your system drive is nearly out of room, see our <a href="/ssd-full.html">SSD Storage Nearly Full Cleanup Guide →</a></span></div>
 <h2>Step 1: Read Task Manager by resource, not guesswork</h2>
 <p>Before installing cleanup utilities or turning off services, reproduce the slowdown and press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> to open Task Manager. Click <strong>More details</strong> if needed, switch to the <strong>Performance</strong> tab for an overview, then sort columns in the <strong>Processes</strong> tab to see what is actually pegged at 85–100%.</p>
@@ -134,6 +134,7 @@
 <ul>
 <li>Open <strong>Settings &gt; Windows Update</strong> and install pending updates, then restart cleanly using <strong>Start &gt; Power &gt; Restart</strong> (note that <em>Shut down</em> uses Fast Startup by default and does not perform a full kernel reset).</li>
 <li>Verify free space on <code>C:</code> in File Explorer. When an SSD drops below roughly 10–15% free capacity, write caching slows down and Windows Update struggles to stage patches.</li>
+<li>Check drive health quickly in PowerShell by running <code>Get-PhysicalDisk | Select FriendlyName, OperationalStatus, HealthStatus</code> (replacing the deprecated/removed <code>wmic</code> tool in Windows 11 24H2) and confirm <code>Healthy</code> status.</li>
 <li>Run a full scan with built-in <strong>Windows Security &gt; Virus &amp; threat protection</strong> if an unknown background executable stays active.</li>
 </ul>
 <div class="note"><strong>Caution before using third-party tweaks:</strong> Avoid "PC optimizer" apps, registry cleaners, and scripts that disable core Windows Update or Defender services. Registry cleaning recovers negligible space and can break application installers or OS updates.</div>

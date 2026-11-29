@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:secure_url" content="https://smcyvera.vercel.app/og-cover.png">
-<meta property="og:image:alt" content="SMCyvera Tech Guides & Free Online Tools Preview">
+<meta property="og:image:alt" content="How to Find What Is Using Your Internet Bandwidth | SMCyvera">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Find What Is Using Your Internet Bandwidth | SMCyvera">
 <meta name="twitter:description" content="Find which devices, background downloads, or cloud services consume your internet bandwidth using router tools and Windows Resource Monitor.">
@@ -45,7 +45,7 @@
     }
   },
   "datePublished": "2026-09-18",
-  "dateModified": "2026-10-26",
+  "dateModified": "2026-11-28",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://smcyvera.vercel.app/bandwidth-usage.html"
@@ -101,7 +101,7 @@
 </head><body><a class="skip-link" href="#main-content">Skip to content</a><header><div class="container nav">
 <a class="logo" href="/" aria-label="SMCyvera by Shahanur Mollah home"><img src="/sm-logo.png" alt="SM" class="header-sm-logo" width="32" height="32" loading="eager" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></a>
 <button aria-controls="main-nav" aria-expanded="false" aria-label="Open menu" class="nav-toggle" type="button">☰</button>
-<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html" aria-current="page">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><div class="container article-wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides.html">Guides</a> / <a href="/guides.html?category=Internet">Internet</a> / <span>How to Find What Is Using Your Internet Bandwidth</span></div><span class="tag">Internet</span><h1>How to Find What Is Using Your Internet Bandwidth</h1><div class="meta author-byline"><img src="/author-thumb.jpg" alt="Shahanur Mollah" class="byline-avatar" width="44" height="44" decoding="async"><div class="byline-info"><span>By <strong>Shahanur Mollah</strong></span> · <span>Published September 2026</span> · <span>Updated October 2026</span></div></div><div class="quick-answer"><strong>Quick answer</strong><span>To find what is consuming internet bandwidth, compare the router's device list with per-device usage information if your router provides it. Then check the heavy device for downloads, cloud sync, streaming, updates, or other sustained traffic.</span></div>
+<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html" aria-current="page">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><div class="container article-wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides.html">Guides</a> / <a href="/guides.html?category=Internet">Internet</a> / <span>How to Find What Is Using Your Internet Bandwidth</span></div><span class="tag">Internet</span><h1>How to Find What Is Using Your Internet Bandwidth</h1><div class="meta author-byline"><img src="/author-thumb.jpg" alt="Shahanur Mollah" class="byline-avatar" width="44" height="44" decoding="async"><div class="byline-info"><span>By <strong>Shahanur Mollah</strong></span> · <span>Published September 2026</span> · <span>Updated November 2026</span></div></div><div class="quick-answer"><strong>Quick answer</strong><span>To find what is consuming internet bandwidth, compare the router's device list with per-device usage information if your router provides it. Then check the heavy device for downloads, cloud sync, streaming, updates, or other sustained traffic.</span></div>
 <div class="quick-answer quick-answer-callout"><strong>Interactive Tool</strong><span>Convert Mbps link rates to real GB/MB transfer sizes in our <a href="/tools.html#data-converter">Data Unit Converter →</a>, or benchmark your baseline in <a href="/wifi-slow.html">Slow Wi-Fi Troubleshooting →</a></span></div>
 <h2>Download hogs vs. silent upload saturation</h2>
 <p>A single 100 GB game download is easy to spot, yet many households slow to a crawl because of <strong>silent upstream (upload) traffic</strong>. On cable or DSL plans with asymmetric speeds (for example, 200 Mbps download but only 10–15 Mbps upload), one smartphone backing up a folder of vacation videos to iCloud or Google Photos can choke the upload pipe, starving web requests, Zoom calls, and online games for everyone else in the house.</p>
@@ -117,7 +117,7 @@
 <thead><tr><th>Platform</th><th>Exact menu or built-in tool</th><th>What it shows you</th></tr></thead>
 <tbody>
 <tr><td><strong>Windows 11 / 10 (Live)</strong></td><td>Press <kbd>Win</kbd> + <kbd>R</kbd>, run <code>resmon</code> → <strong>Network</strong> tab → <strong>Processes with Network Activity</strong></td><td>Real-time <code>Send (B/sec)</code> and <code>Receive (B/sec)</code> per executable (great for catching hidden cloud sync or update services)</td></tr>
-<tr><td><strong>Windows 11 / 10 (30-Day)</strong></td><td><strong>Settings &gt; Network &amp; internet &gt; Advanced network settings &gt; Data usage</strong> (Win 11)</td><td>Total GB consumed over the last 30 days by each app on Wi-Fi or Ethernet</td></tr>
+<tr><td><strong>Windows 11 / 10 (30-Day)</strong></td><td>Win 11: <strong>Settings &gt; Network &amp; internet &gt; Advanced network settings &gt; Data usage</strong> · Win 10: <strong>Settings &gt; Network &amp; Internet &gt; Status &gt; Data usage</strong></td><td>Total GB consumed over the last 30 days by each app on Wi-Fi or Ethernet</td></tr>
 <tr><td><strong>macOS</strong></td><td>Open <strong>Activity Monitor</strong> → <strong>Network</strong> tab</td><td>Live bytes sent/received and packet counts by app process</td></tr>
 <tr><td><strong>Android / iPhone</strong></td><td>Android: <strong>Settings &gt; Network &amp; internet &gt; Internet</strong> (tap gear next to Wi-Fi) → <strong>App data usage</strong>; iOS: Cellular per-app stats under <strong>Cellular</strong></td><td>Identifies runaway mobile sync, background backups, or auto-playing social video apps</td></tr>
 </tbody>

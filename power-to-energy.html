@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power to Energy &amp; Electricity Cost Calculator | SMCyvera</title><meta name="description" content="Convert appliance wattage and daily run hours into daily, monthly, and annual kWh energy use and electricity costs with step-by-step transparency by Shahanur Mollah."><link rel="canonical" href="https://smcyvera.vercel.app/power-to-energy.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SMCyvera">
+<meta property="og:title" content="Power to Energy &amp; Electricity Cost Calculator | SMCyvera">
+<meta property="og:description" content="Convert appliance wattage and daily run hours into daily, monthly, and annual kWh energy use and electricity costs with step-by-step transparency by Shahanur Mollah.">
+<meta property="og:url" content="https://smcyvera.vercel.app/power-to-energy.html">
+<meta property="og:image" content="https://smcyvera.vercel.app/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:secure_url" content="https://smcyvera.vercel.app/og-cover.png">
+<meta property="og:image:alt" content="Power to Energy Calculator Preview | SMCyvera">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power to Energy &amp; Electricity Cost Calculator | SMCyvera">
+<meta name="twitter:description" content="Convert appliance wattage and daily run hours into daily, monthly, and annual kWh energy use and electricity costs with step-by-step transparency by Shahanur Mollah.">
+<meta name="twitter:image" content="https://smcyvera.vercel.app/og-cover.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://smcyvera.vercel.app/power-to-energy.html#app",
+      "url": "https://smcyvera.vercel.app/power-to-energy.html",
+      "name": "Power to Energy Calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "description": "Convert continuous appliance power ratings and running hours into daily, monthly, and yearly kilowatt-hour energy consumption and cost estimates with configurable currency ($ / ₹).",
+      "author": {"@type": "Person", "name": "Shahanur Mollah", "url": "https://smcyvera.vercel.app/about.html"},
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smcyvera.vercel.app/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://smcyvera.vercel.app/tools.html"},
+        {"@type": "ListItem", "position": 3, "name": "Power to Energy Calculator", "item": "https://smcyvera.vercel.app/power-to-energy.html"}
+      ]
+    }
+  ]
+}
+</script>
+<meta name="google-adsense-account" content="ca-pub-6725270907667054">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#056847">
+</head><body>
+<a class="skip-link" href="#main-content">Skip to content</a><header><div class="container nav">
+<a class="logo" href="/" aria-label="SMCyvera by Shahanur Mollah home"><img src="/sm-logo.png" alt="SM" class="header-sm-logo" width="32" height="32" loading="eager" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">☰</button>
+<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html" aria-current="page">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><section class="section"><div class="container">
+<nav aria-label="Breadcrumb" class="breadcrumbs"><a href="/">Home</a> / <a href="/tools.html">Tools</a> / <span aria-current="page">Power to Energy Calculator</span></nav>
+<div class="eyebrow">Energy Accounting Utility · SMCyvera</div>
+<h1>Power to Energy Calculator</h1>
+<p class="section-intro">Convert rated appliance wattage and daily run hours into daily, monthly, and annual kilowatt-hours (kWh), with configurable currency ($ or ₹), tariff rates, and cycling duty factors.</p>
+
+<div class="card tool-card" style="margin-top:2rem;">
+<div class="tool-subgrid">
+<label>Rated Power (W)<input id="pw" type="number" inputmode="decimal" value="100" min="0" step="any"></label>
+<label>Hours/day (above 0, max 24)<input id="ph" type="number" inputmode="decimal" value="8" min="0" max="24" step="any"></label>
+<label>Duty Cycle (%)<input id="pdc" type="number" inputmode="decimal" value="100" min="1" max="100" step="any"></label>
+<label>Currency<select id="pcurr"><option value="₹" selected>INR (₹)</option><option value="$">USD ($)</option></select></label>
+<label>Electricity Tariff (optional, ₹ or $ per kWh)<input id="prate" type="number" inputmode="decimal" value="" min="0" step="any" placeholder="Optional, e.g. 8.50 or 0.15"></label>
+</div>
+<div class="tool-actions-row" style="margin-top:1rem;">
+<button class="btn" type="button" onclick="energy()">Calculate Energy &amp; Cost</button>
+<button class="btn secondary btn-sm" type="button" onclick="resetEnergy()">Reset</button>
+</div>
+<div id="eout" class="note" aria-live="polite" style="margin-top:1rem;">Enter appliance wattage, operating hours, and optional tariff above, then click Calculate Energy &amp; Cost.</div>
+</div>
+
+<section class="content-section" style="margin-top:2.5rem;">
+<h2>Live Formula &amp; Calculation Steps</h2>
+<p>Electrical energy consumption is calculated from rated power, operating hours, and duty cycle before optionally multiplying by your entered electricity tariff:</p>
+<ul>
+  <li><strong>Daily Energy (Wh/day):</strong> Power (W) × Hours/day × (Duty Cycle % ÷ 100)</li>
+  <li><strong>Daily Energy (kWh/day):</strong> Daily Energy (Wh) ÷ 1,000</li>
+  <li><strong>Monthly &amp; Annual Energy:</strong> Monthly = Daily kWh × 30 days · Annual = Daily kWh × 365 days</li>
+  <li><strong>Estimated Electricity Cost:</strong> Energy (kWh) × Entered Tariff Rate (₹/kWh or $/kWh)</li>
+</ul>
+<div id="energyFormulaSteps" style="background:rgba(5,104,71,0.08); padding:1rem 1.25rem; border-radius:8px; border:1px solid rgba(5,104,71,0.2); margin-top:1rem;">
+  <p><em>Click "Calculate Energy &amp; Cost" above to view the live step-by-step breakdown for your current inputs.</em></p>
+</div>
+</section>
+
+<section class="content-section" style="margin-top:2rem;">
+<h2>Worked Numerical Examples (100 W, 8 h/day, 100% Duty Cycle)</h2>
+<div class="table-container">
+  <table>
+    <thead><tr><th>Parameter / Metric</th><th>Example A (Illustrative INR ₹8.50/kWh)</th><th>Example B (Illustrative USD $0.15/kWh)</th></tr></thead>
+    <tbody>
+      <tr><td>Rated Power × Run Time</td><td>100 W × 8 h/day × 100% = <strong>800 Wh/day</strong></td><td>100 W × 8 h/day × 100% = <strong>800 Wh/day</strong></td></tr>
+      <tr><td>Daily Energy (kWh)</td><td><strong>0.80 kWh/day</strong></td><td><strong>0.80 kWh/day</strong></td></tr>
+      <tr><td>Monthly Energy (30 days)</td><td><strong>24.0 kWh/month</strong></td><td><strong>24.0 kWh/month</strong></td></tr>
+      <tr><td>Annual Energy (365 days)</td><td><strong>292.0 kWh/year</strong></td><td><strong>292.0 kWh/year</strong></td></tr>
+      <tr><td>Illustrative Daily Cost</td><td>0.80 × ₹8.50 = <strong>₹6.80/day</strong></td><td>0.80 × $0.15 = <strong>$0.12/day</strong></td></tr>
+      <tr><td>Illustrative Monthly Cost (30d)</td><td>24.0 × ₹8.50 = <strong>₹204.00/month</strong></td><td>24.0 × $0.15 = <strong>$3.60/month</strong></td></tr>
+      <tr><td>Illustrative Annual Cost (365d)</td><td>292.0 × ₹8.50 = <strong>₹2,482.00/year</strong></td><td>292.0 × $0.15 = <strong>$43.80/year</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+<section class="content-section" style="margin-top:2rem;">
+<h2>Assumptions &amp; Limitations</h2>
+<p>Calculations assume consistent daily usage over 30-day months and 365-day years. No tariff is assumed by default—leave the tariff box empty for energy-only accounting, or enter your local ₹/kWh or $/kWh slab rate. Thermostatically controlled appliances (such as refrigerators or air conditioners) cycle on and off depending on ambient temperature, and utility bills may also include fixed meter charges or tiered slabs.</p>
+</section>
+
+<section class="content-section" style="margin-top:2rem;">
+<h2>Related Guides &amp; Tools</h2>
+<div class="related">
+  <a href="/battery-ah-wh.html">Battery Ah vs Wh Explained →</a>
+  <a href="/internet-speed-needed.html">Internet Speed &amp; Data Usage Guide →</a>
+  <a href="/tools.html">← Back to All Calculators</a>
+</div>
+</section>
+
+</div></section></main><footer><div class="container">
+<div class="footer-top"><div class="footer-author-box"><div><div class="footer-brand"><img src="/sm-logo.png" alt="SM" class="footer-sm-logo" width="32" height="32" loading="lazy" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></div><p class="footer-note">Practical, unbiased technology explainers and browser calculators created by Shahanur Mollah to help you understand tech problems before buying hardware or altering device settings.</p></div></div>
+<div><div class="footer-links"><a href="/about.html">About</a><a href="/guides.html">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></div></div>
+<div class="footer-bottom"><p>© 2026 SMCyvera by Shahanur Mollah. All rights reserved. Educational information; verify device-specific instructions and manufacturer specifications.</p></div>
+</div></footer><script src="/script.js" defer></script></body></html>
