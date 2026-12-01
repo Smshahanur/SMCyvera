@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>How to Calculate Solar Battery Backup Time | SMCyvera</title><meta name="description" content="Calculate solar battery backup hours using usable depth of discharge, inverter conversion efficiency, voltage ratings, and continuous appliance loads."><link href="https://smcyvera.vercel.app/solar-battery-backup.html" rel="canonical"/>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>How to Calculate Solar Battery Backup Time | SMCyvera</title><meta name="description" content="Calculate solar battery backup hours using usable depth of discharge, inverter conversion efficiency, voltage ratings, and continuous appliance loads."><meta name="robots" content="index, follow"><link href="https://smcyvera.vercel.app/solar-battery-backup.html" rel="canonical"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
@@ -23,9 +23,11 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": "TechArticle",
   "headline": "How to Calculate Solar Battery Backup Time",
   "description": "Calculate solar battery backup hours using usable depth of discharge, inverter conversion efficiency, voltage ratings, and continuous appliance loads.",
+  "url": "https://smcyvera.vercel.app/solar-battery-backup.html",
+  "inLanguage": "en",
   "author": {
     "@type": "Person",
     "name": "Shahanur Mollah",
@@ -44,8 +46,11 @@
       "height": 512
     }
   },
-  "datePublished": "2026-09-18",
-  "dateModified": "2026-11-28",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "SMCyvera",
+    "url": "https://smcyvera.vercel.app/"
+  },
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://smcyvera.vercel.app/solar-battery-backup.html"
@@ -101,8 +106,8 @@
 </head><body><a class="skip-link" href="#main-content">Skip to content</a><header><div class="container nav">
 <a class="logo" href="/" aria-label="SMCyvera by Shahanur Mollah home"><img src="/sm-logo.png" alt="SM" class="header-sm-logo" width="32" height="32" loading="eager" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></a>
 <button aria-controls="main-nav" aria-expanded="false" aria-label="Open menu" class="nav-toggle" type="button">☰</button>
-<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html" aria-current="page">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><div class="container article-wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides.html">Guides</a> / <a href="/guides.html?category=Solar%20%26%20Power">Solar & Power</a> / <span>How to Calculate Solar Battery Backup Time</span></div><span class="tag">Solar &amp; Power</span><h1>How to Calculate Solar Battery Backup Time</h1><div class="meta author-byline"><img src="/author-thumb.jpg" alt="Shahanur Mollah" class="byline-avatar" width="44" height="44" decoding="async"><div class="byline-info"><span>By <strong>Shahanur Mollah</strong></span> · <span>Published September 2026</span> · <span>Updated November 2026</span></div></div><div class="quick-answer"><strong>Quick answer</strong><span>Estimate backup time by converting battery capacity to energy and dividing usable energy by the load, then account for inverter losses and the battery's recommended usable discharge. For a simple nominal estimate: runtime hours ≈ (V × Ah × usable fraction × efficiency) ÷ (load watts ÷ efficiency + inverter idle draw).</span></div>
-<div class="quick-answer quick-answer-callout"><strong>Interactive Tool</strong><span>Test your own battery specs, DoD/efficiency factor, inverter idle draw, and watt load with our <a href="/tools.html#battery-runtime">Battery Runtime Calculator →</a> and <a href="/tools.html#solar-energy">Solar Energy Estimator →</a></span></div>
+<nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html" aria-current="page">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header><main id="main-content"><div class="container article-wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides.html">Guides</a> / <a href="/guides.html?category=Solar%20%26%20Power">Solar & Power</a> / <span>How to Calculate Solar Battery Backup Time</span></div><span class="tag">Solar &amp; Power</span><h1>How to Calculate Solar Battery Backup Time</h1><div class="meta author-byline"><img src="/author-thumb.jpg" alt="Shahanur Mollah" class="byline-avatar" width="44" height="44" decoding="async"><div class="byline-info"><span>By <strong>Shahanur Mollah</strong></span></div></div><div class="quick-answer"><strong>Quick answer</strong><span>Estimate backup time by converting battery capacity to energy and dividing usable energy by the load, then account for inverter losses and the battery's recommended usable discharge. For a simple nominal estimate: runtime hours ≈ (V × Ah × usable fraction × efficiency) ÷ (load watts ÷ efficiency + inverter idle draw).</span></div>
+<div class="quick-answer quick-answer-callout"><strong>Interactive Tool</strong><span>Test your own battery specs, DoD/efficiency factor, inverter idle draw, and watt load with our <a href="/battery-runtime.html">Battery Runtime Calculator →</a> and <a href="/solar-generation.html">Solar Energy Estimator →</a></span></div>
 <h2>Step 1: Build an overnight load schedule (don't forget inverter idle draw)</h2>
 <p>Real solar backup planning starts with <strong>watt-hours per night</strong>—not a single appliance label. Equally important, every AC inverter burns electricity continuously just by staying switched on (called <strong>no-load / idle tare consumption</strong>, often 15–40 W on 1,500–3,000 W inverters). Running a big inverter for 12 hours just to power a tiny 10 W router can waste more battery energy on the inverter itself than on the router.</p>
 <table>
@@ -148,7 +153,8 @@ With AGM / Lead-Acid (50% recommended DoD, 88% inverter efficiency):
 <li><a href="https://www.batteryuniversity.com/" target="_blank" rel="noopener noreferrer">Battery University</a> — Reference on lead-acid sulfation, lithium cold-charging limits, and Peukert effects.</li>
 <li><a href="https://re.jrc.ec.europa.eu/pvg_tools/en/" target="_blank" rel="noopener noreferrer">European Commission JRC — PVGIS</a> — Solar irradiance modeling to verify seasonal array recharge headroom.</li>
 </ul>
-<h2>Related guides</h2><div class="related"><a href="/solar-wattage.html">How to Calculate Solar Panel Wattage →</a><a href="/mppt-vs-pwm.html">MPPT vs PWM Solar Charge Controllers →</a><a href="/solar-panel-series-parallel.html">Solar Panels in Series vs Parallel: What Changes? →</a><a href="/battery-ah-wh.html">Battery Ah vs Wh Explained →</a><a href="/inverter-size.html">How to Calculate the Right Inverter Size →</a></div>
+<h2>Related Guides &amp; Tools</h2>
+<div class="related"><a href="/battery-ah-wh.html">Battery Ah vs Wh Explained (Convert 12.8 V / 48 V Ah to Energy) →</a><a href="/inverter-size.html">Calculate the Right Inverter Size (Continuous &amp; Motor Surge) →</a><a href="/solar-wattage.html">Calculate Solar Panel Wattage to Recharge Your Battery Daily →</a><a href="/battery-runtime.html">Battery Runtime Calculator (Compute Exact Backup Hours) →</a><a href="/solar-generation.html">Solar Panel Energy Estimator (Daily Yield by Sun Hours) →</a></div>
 <div class="note"><strong>Have a correction?</strong> Technology changes and some instructions are model-specific. If you find an error or an outdated step, <a href="/contact.html">contact SMCyvera</a> with the article URL and the detail that needs review.</div></div></main><footer><div class="container">
 <div class="footer-top"><div class="footer-author-box"><div><div class="footer-brand"><img src="/sm-logo.png" alt="SM" class="footer-sm-logo" width="32" height="32" loading="lazy" decoding="async"><div class="logo-text-group"><span class="logo-brand">Cyvera</span><span class="logo-author">by Shahanur Mollah</span></div></div><p class="footer-note">Practical, unbiased technology explainers and browser calculators created by Shahanur Mollah to help you understand tech problems before buying hardware or altering device settings.</p></div></div>
 <div><div class="footer-links"><a href="/about.html">About</a><a href="/guides.html">Guides</a><a href="/android-troubleshooting.html">Android Center</a><a href="/tools.html">Tools</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></div></div>
