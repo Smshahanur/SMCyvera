@@ -3072,6 +3072,10 @@ footer {
   margin-left: 5px;
 }
 
+.badge-count[hidden] {
+  display: none;
+}
+
 /* ==========================================================================
    About Page — Luxury Light Ivory Creator Portfolio
    ========================================================================== */

@@ -20,6 +20,8 @@
   let searchQuery = '';
   let selectedOEM = 'all'; // 'all', 'samsung', 'pixel', 'xiaomi', 'oneplus'
   let activeDiagnosis = null; // currently running diagnosis session
+  let defaultHistorySubNodes = null;
+  let historyStatusTimer = null;
 
   // DOM Elements
   const problemGrid = document.getElementById('problemGrid');
@@ -157,50 +159,73 @@
   function exportHistoryAsJson() {
     const history = getFixHistory();
     if (history.length === 0) {
-      showHistoryStatus('No diagnostic history to export.');
+      showHistoryStatus('No diagnostic history to export.', true);
       return;
     }
-    const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(history, null, 2));
-    const dlAnchor = document.createElement('a');
-    dlAnchor.setAttribute('href', dataStr);
-    dlAnchor.setAttribute('download', `SMCyvera-Android-Diagnosis-History-${new Date().toISOString().slice(0, 10)}.json`);
-    dlAnchor.click();
-    showHistoryStatus('Exported JSON successfully.');
+    try {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(history, null, 2));
+      const dlAnchor = document.createElement('a');
+      dlAnchor.setAttribute('href', dataStr);
+      dlAnchor.setAttribute('download', `SMCyvera-Android-Diagnosis-History-${new Date().toISOString().slice(0, 10)}.json`);
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      showHistoryStatus('Exported JSON successfully.');
+    } catch (e) {
+      console.warn('Could not export JSON history', e);
+      showHistoryStatus('Could not export diagnostic history.', true);
+    }
   }
 
   function exportHistoryAsText() {
     const history = getFixHistory();
     if (history.length === 0) {
-      showHistoryStatus('No diagnostic history to export.');
+      showHistoryStatus('No diagnostic history to export.', true);
       return;
     }
-    let text = `SMCyvera by Shahanur Mollah — Android Diagnosis History\nGenerated on: ${new Date().toLocaleString()}\n`;
-    text += `=================================================================\n\n`;
-    history.forEach((item, index) => {
-      text += `[${index + 1}] ${item.problemTitle.toUpperCase()}\n`;
-      text += `Status: ${item.status} | Category: ${item.categoryName} | Date: ${item.dateFormatted}\n`;
-      text += `Device Profile: ${item.oemUsed}\n`;
-      if (item.notes) text += `Outcome/Notes: ${item.notes}\n`;
-      text += `-----------------------------------------------------------------\n\n`;
-    });
+    try {
+      let text = `SMCyvera by Shahanur Mollah — Android Diagnosis History\nGenerated on: ${new Date().toLocaleString()}\n`;
+      text += `=================================================================\n\n`;
+      history.forEach((item, index) => {
+        text += `[${index + 1}] ${item.problemTitle.toUpperCase()}\n`;
+        text += `Status: ${item.status} | Category: ${item.categoryName} | Date: ${item.dateFormatted}\n`;
+        text += `Device Profile: ${item.oemUsed}\n`;
+        if (item.notes) text += `Outcome/Notes: ${item.notes}\n`;
+        text += `-----------------------------------------------------------------\n\n`;
+      });
 
-    const dataStr = 'data:text/plain;charset=utf-8,' + encodeURIComponent(text);
-    const dlAnchor = document.createElement('a');
-    dlAnchor.setAttribute('href', dataStr);
-    dlAnchor.setAttribute('download', `SMCyvera-Android-Diagnosis-Report-${new Date().toISOString().slice(0, 10)}.txt`);
-    dlAnchor.click();
-    showHistoryStatus('Exported text report successfully.');
+      const dataStr = 'data:text/plain;charset=utf-8,' + encodeURIComponent(text);
+      const dlAnchor = document.createElement('a');
+      dlAnchor.setAttribute('href', dataStr);
+      dlAnchor.setAttribute('download', `SMCyvera-Android-Diagnosis-Report-${new Date().toISOString().slice(0, 10)}.txt`);
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      showHistoryStatus('Exported text report successfully.');
+    } catch (e) {
+      console.warn('Could not export text report', e);
+      showHistoryStatus('Could not export text report.', true);
+    }
   }
 
-  function showHistoryStatus(msg) {
+  function showHistoryStatus(msg, isError) {
     const sub = document.querySelector('.history-drawer-sub');
     if (!sub) return;
-    const original = sub.textContent;
-    sub.textContent = msg;
-    sub.style.color = 'var(--brand)';
-    setTimeout(() => {
-      sub.textContent = original;
+    if (!defaultHistorySubNodes) {
+      defaultHistorySubNodes = Array.from(sub.childNodes).map(node => node.cloneNode(true));
+    }
+    if (historyStatusTimer) {
+      clearTimeout(historyStatusTimer);
+      historyStatusTimer = null;
+    }
+    sub.textContent = String(msg);
+    sub.style.color = isError ? 'var(--danger, #b91c1c)' : 'var(--brand)';
+    historyStatusTimer = setTimeout(() => {
+      if (defaultHistorySubNodes) {
+        sub.replaceChildren(...defaultHistorySubNodes.map(node => node.cloneNode(true)));
+      }
       sub.style.color = '';
+      historyStatusTimer = null;
     }, 2800);
   }
 
@@ -331,29 +356,32 @@
     if (!diagnosisBody || !activeDiagnosis) return;
     const { problem, currentStepId, selectedOem, history } = activeDiagnosis;
     const currentStep = problem.steps.find(s => s.id === currentStepId) || problem.steps[0];
-    const stepNumber = problem.steps.indexOf(currentStep) + 1;
     const totalSteps = problem.steps.length;
+    const stepNumber = Math.min((history ? history.length : 0) + 1, totalSteps);
     const canGoBack = history && history.length > 0;
 
     let oemSpecificHtml = '';
     if (currentStep.oemNotes) {
       const oemEntries = Object.entries(currentStep.oemNotes);
       if (oemEntries.length > 0) {
+        const effectiveOemKey = Object.prototype.hasOwnProperty.call(currentStep.oemNotes, selectedOem)
+          ? selectedOem
+          : oemEntries[0][0];
         oemSpecificHtml = `
           <div class="oem-notes-container">
             <div class="oem-tabs-header">
               <span class="oem-tabs-title">Manufacturer-Specific Settings:</span>
               <div class="oem-mini-tabs">
                 ${oemEntries.map(([oemKey]) => `
-                  <button type="button" class="oem-mini-tab ${selectedOem === oemKey ? 'active' : ''}" data-oem-key="${oemKey}">
+                  <button type="button" class="oem-mini-tab ${effectiveOemKey === oemKey ? 'active' : ''}" data-oem-key="${oemKey}">
                     ${getOemLabel(oemKey)}
                   </button>
                 `).join('')}
               </div>
             </div>
             <div class="oem-note-content">
-              <strong>${getOemLabel(selectedOem)} instructions:</strong>
-              <p>${escapeHtml(currentStep.oemNotes[selectedOem] || currentStep.oemNotes[oemEntries[0][0]])}</p>
+              <strong>${getOemLabel(effectiveOemKey)} instructions:</strong>
+              <p>${escapeHtml(currentStep.oemNotes[effectiveOemKey])}</p>
             </div>
           </div>
         `;
@@ -512,10 +540,19 @@
     const btnNextStep = document.getElementById('btnNextStep');
     if (btnNextStep) {
       btnNextStep.addEventListener('click', () => {
-        const nextIndex = problem.steps.indexOf(currentStep) + 1;
-        if (nextIndex < problem.steps.length) {
+        const visitedIds = new Set([...(activeDiagnosis.history || []), activeDiagnosis.currentStepId]);
+        const currentIdx = problem.steps.indexOf(currentStep);
+        let nextStep = null;
+        for (let offset = 1; offset < problem.steps.length; offset++) {
+          const candidate = problem.steps[(currentIdx + offset) % problem.steps.length];
+          if (candidate && candidate.id !== problem.steps[0].id && !visitedIds.has(candidate.id)) {
+            nextStep = candidate;
+            break;
+          }
+        }
+        if (nextStep) {
           activeDiagnosis.history.push(activeDiagnosis.currentStepId);
-          activeDiagnosis.currentStepId = problem.steps[nextIndex].id;
+          activeDiagnosis.currentStepId = nextStep.id;
           renderDiagnosisModal();
         } else {
           recordOutcome('Unresolved', 'All guided software and setting checks completed without resolution.');

@@ -141,7 +141,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "oemNotes": {
             "samsung": "In Samsung One UI: Settings > Battery > Background usage limits > Add app to 'Deep sleeping apps'.",
             "xiaomi": "In Xiaomi HyperOS / MIUI: Settings > Apps > Manage apps > Battery saver > Select 'Restrict background activity'.",
-            "pixel": "In Google Pixel: Settings > Battery > Battery usage > Tap app > Choose 'Restricted'."
+            "pixel": "In Google Pixel: Settings > Battery > Battery usage > Tap app > Choose 'Restricted'.",
+            "oneplus": "In OnePlus OxygenOS: Settings > Battery > More settings > Optimize battery use (or Apps > App management > [App] > Battery usage) > Disable 'Allow background activity'."
           },
           "test": "Lock the phone for 2 hours and check if idle drainage drops below 1-2% per hour.",
           "expectedResult": "Idle battery consumption drops significantly."
@@ -222,7 +223,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "oemNotes": {
             "samsung": "Samsung One UI actively monitors battery thermistors and steps down fast charging if temperatures rise above recommended operating limits. You can toggle Fast Charging in Settings > Battery > Charging settings.",
             "pixel": "Google Pixel monitors device temperature and displays an on-screen warning, automatically pausing or slowing charging and limiting screen refresh rates until the phone cools.",
-            "xiaomi": "Xiaomi HyperOS/MIUI uses thermal sensors to dynamically adjust Turbo Charging wattage. You can disable Boost Charging Speed in Settings > Battery > Additional features."
+            "xiaomi": "Xiaomi HyperOS/MIUI uses thermal sensors to dynamically adjust Turbo Charging wattage. You can disable Boost Charging Speed in Settings > Battery > Additional features.",
+            "oneplus": "OnePlus OxygenOS monitors battery thermistors during SuperVOOC charging and steps down wattage automatically if temperatures rise. Check Settings > Battery > Battery health if heat persists."
           },
           "test": "Charge the device without a case on a firm, flat surface (avoid beds, couches, or blankets) in a well-ventilated room.",
           "expectedResult": "Charging proceeds with normal thermal dissipation without triggering thermal throttling warnings."
@@ -299,7 +301,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "oemNotes": {
             "samsung": "Requires a 25W or 45W USB-PD PPS charger. Standard Quick Charge 3.0 blocks Super Fast Charging.",
             "xiaomi": "Requires proprietary Xiaomi charger and 6A marked cable for 67W/120W Turbo Charge.",
-            "pixel": "Requires USB-PD 3.0 PPS charger for full 30W/45W charging."
+            "pixel": "Requires USB-PD 3.0 PPS charger for full 30W/45W charging.",
+            "oneplus": "Requires the official OnePlus SuperVOOC charger and red SuperVOOC cable for full wattage; standard third-party USB-PD bricks charge at lower fallback speeds."
           },
           "test": "Test with a certified USB-C to USB-C PD cable and charger rated for at least 30W.",
           "expectedResult": "Lockscreen updates to 'Fast Charging' or 'Super Fast Charging'."
@@ -492,7 +495,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "oemNotes": {
             "samsung": "Go to Settings > Battery > Charging settings. Verify 'Fast charging' and 'Fast wireless charging' are turned ON.",
             "pixel": "Settings > Battery > Adaptive Charging. If phone is plugged in overnight, it deliberately holds fast charging until shortly before your morning alarm.",
-            "xiaomi": "Settings > Battery > Additional features > Enable 'Boost charging speed'."
+            "xiaomi": "Settings > Battery > Additional features > Enable 'Boost charging speed'.",
+            "oneplus": "Settings > Battery > Battery health / More settings > Check whether 'Wise charging' or 'Smart rapid charging' limits are active."
           },
           "test": "Allow the phone to cool to normal room temperature (between 20°C and 25°C / 68°F to 77°F ambient) before testing charging speed, as charging controllers restrict high-wattage input when the phone is warm.",
           "expectedResult": "Fast charging negotiates properly."
@@ -543,7 +547,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "oemNotes": {
             "samsung": "Settings > Battery > Battery protection. Check if set to 'Basic', 'Adaptive', or 'Maximum' (caps at 80%).",
             "pixel": "Settings > Battery > Adaptive Charging / Battery Health Protection.",
-            "xiaomi": "Settings > Battery > Optimized charging / Battery protection."
+            "xiaomi": "Settings > Battery > Optimized charging / Battery protection.",
+            "oneplus": "Settings > Battery > Battery health > Check if 'Charging limit' (80% cap) or 'Wise charging' is turned ON."
           },
           "test": "Disable the protection cap temporarily and verify if device charges to 100%.",
           "expectedResult": "Phone charges smoothly to 100% when cap is turned off."
@@ -745,7 +750,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "oemNotes": {
             "samsung": "Settings > Connections > Wi-Fi > Tap 3 dots > Intelligent Wi-Fi > Turn off 'Switch to mobile data'.",
             "pixel": "Settings > Network & internet > Adaptive connectivity > Turn off temporarily to test.",
-            "xiaomi": "Settings > Wi-Fi > Wi-Fi assistant > Turn off 'Select best networks automatically'."
+            "xiaomi": "Settings > Wi-Fi > Wi-Fi assistant > Turn off 'Select best networks automatically'.",
+            "oneplus": "Settings > Wi-Fi > Wi-Fi assistant > Turn off 'Auto-connect to best Wi-Fi' and 'Auto-switch to mobile network' temporarily to test."
           },
           "test": "Walk between rooms while streaming audio.",
           "expectedResult": "Wi-Fi maintains solid lock without dropping."
@@ -807,7 +813,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "instruction": "APN profiles contain the carrier gateway addresses required to route cellular IP packets.\\n1. Go to Settings > Network & Internet > Mobile Network > Access Point Names.\\n2. Tap the 3 dots in the top right corner.\\n3. Tap Reset to default.\\n4. Note: If your mobile provider is an MVNO (such as Mint Mobile, Cricket, or Boost), you may need to re-enter their custom APN settings according to carrier instructions.\\n5. Toggle Airplane Mode ON for 10 seconds, then OFF.",
           "oemNotes": {
             "samsung": "Settings > Connections > Mobile networks > Access Point Names > 3 dots > Reset to default.",
-            "pixel": "Settings > Network & internet > SIMs > [Your SIM] > Access Point Names > 3 dots > Reset to default."
+            "pixel": "Settings > Network & internet > SIMs > [Your SIM] > Access Point Names > 3 dots > Reset to default.",
+            "oneplus": "Settings > Mobile network > [Your SIM] > Access Point Names > 3 dots > Reset access points."
           },
           "test": "Disable Wi-Fi and observe if 4G or 5G data icon appears next to signal bars.",
           "expectedResult": "Cellular data connection establishes."
@@ -870,7 +877,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "instruction": "1. Turn OFF Battery Saver (Android automatically disables 5G radios to conserve power).\n2. Go to Settings > Network & Internet > SIMs > Preferred network type.\n3. Select '5G (recommended)' or '5G/LTE/3G/2G (auto connect)'.",
           "oemNotes": {
             "samsung": "Settings > Connections > Mobile networks > Network mode > Select '5G/LTE/3G/2G (auto connect)'.",
-            "pixel": "Settings > Network & internet > SIMs > Preferred network type > 5G."
+            "pixel": "Settings > Network & internet > SIMs > Preferred network type > 5G.",
+            "oneplus": "Settings > Mobile network > [Your SIM] > Preferred network type > Select '5G/4G/3G/2G (Auto)'."
           },
           "test": "Toggle Airplane Mode for 5 seconds.",
           "expectedResult": "Phone negotiates high-speed 4G LTE or 5G carrier link."
@@ -1462,7 +1470,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "oemNotes": {
             "samsung": "Settings > Device care > Memory > RAM Plus > Turn OFF (requires restart).",
             "xiaomi": "Settings > Additional settings > Memory extension > Turn OFF.",
-            "pixel": "Google Pixel does not expose virtual RAM toggles to avoid flash storage wear."
+            "pixel": "Google Pixel does not expose virtual RAM toggles to avoid flash storage wear.",
+            "oneplus": "Settings > About device > RAM > Turn OFF 'RAM Expansion' (requires restart)."
           },
           "test": "Restart device and switch between 5 daily apps.",
           "expectedResult": "Apps stay cached in fast physical RAM without swapping lag."
@@ -2505,7 +2514,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "instruction": "Modern Android uses the front camera to detect your face while reading.\n1. Go to Settings > Display > Screen timeout.\n2. Turn ON 'Keep screen on while viewing' / 'Screen attention'.",
           "oemNotes": {
             "samsung": "Settings > Advanced features > Motions and gestures > Turn ON 'Keep screen on while viewing'.",
-            "pixel": "Settings > Display > Screen attention > Turn ON."
+            "pixel": "Settings > Display > Screen attention > Turn ON.",
+            "oneplus": "Settings > Display & brightness > Auto screen off (or enable 'Keep screen on while looking' if available in your OxygenOS version)."
           },
           "test": "Read a long webpage without touching screen.",
           "expectedResult": "Screen remains illuminated while your eyes are detected."
@@ -3926,7 +3936,8 @@ window.ANDROID_TROUBLESHOOTING_DATA = {
           "instruction": "1. Swipe down Quick Settings and long-press the 'Screen Record' tile (or open Screen Recorder settings).\n2. Under 'Sound' / 'Audio source', change from 'None' to 'Device audio' (Media) or 'Device audio and microphone'.",
           "oemNotes": {
             "samsung": "Settings > Advanced features > Screenshots and screen recordings > Sound > Select 'Media and mic'.",
-            "pixel": "When starting screen record from Quick Settings, tap 'Record audio' dropdown > Select 'Device audio & microphone'."
+            "pixel": "When starting screen record from Quick Settings, tap 'Record audio' dropdown > Select 'Device audio & microphone'.",
+            "oneplus": "Quick Settings > Screen Recording (or Settings > System settings > Screen recording) > Enable 'Record system sound' and 'Record microphone sound'."
           },
           "test": "Record a 10-second YouTube clip.",
           "expectedResult": "Video plays back with crisp internal audio."
